@@ -1,18 +1,18 @@
 {
- "name": "The Guide to Mandolin Mastery",
- "short_name": "Mandolin Mastery",
+ "name": "Mandolin Mastery",
+ "short_name": "Mandolin",
  "id": ".",
  "start_url": ".",
  "lang": "en",
- "description": "An interactive mandolin method \u2014 the fretboard in fifths, chords and the chop, scales, double stops and tunes you can hear and practise.",
+ "description": "Mandolin Mastery \u2014 a tune-first mandolin course: fiddle tunes by ear, the chop, tremolo and pick direction scored as you play, an eight-string tuner and a backing band.",
  "display": "standalone",
  "orientation": "any",
  "categories": [
   "education",
   "music"
  ],
- "background_color": "#f6efe0",
- "theme_color": "#f6efe0",
+ "background_color": "#1c0d04",
+ "theme_color": "#1c0d04",
  "icons": [
   {
    "src": "icon-192.png",
@@ -27,20 +27,16 @@
  ],
  "shortcuts": [
   {
-   "name": "Learn",
-   "url": "./#learn"
+   "name": "Course",
+   "url": "./#course"
   },
   {
-   "name": "Practice room",
-   "url": "./#practice"
+   "name": "Tunes",
+   "url": "./#tunes"
   },
   {
-   "name": "Fretboard Lab",
-   "url": "./#lab"
-  },
-  {
-   "name": "Song Sketchpad",
-   "url": "./#sketch"
+   "name": "Tuner",
+   "url": "./#tuner"
   }
  ]
 }
