@@ -1,10 +1,10 @@
 {
- "name": "Mandolin Mastery",
- "short_name": "Mandolin",
+ "name": "Sunburst",
+ "short_name": "Sunburst",
  "id": ".",
  "start_url": ".",
  "lang": "en",
- "description": "Mandolin Mastery \u2014 a tune-first mandolin course: fiddle tunes by ear, the chop, tremolo and pick direction scored as you play, an eight-string tuner and a backing band.",
+ "description": "Sunburst \u2014 a tune-first mandolin course: fiddle tunes by ear, the chop, tremolo and pick direction scored as you play, an eight-string tuner and a backing band.",
  "display": "standalone",
  "orientation": "any",
  "categories": [
