@@ -361,7 +361,7 @@ svg.draw text { fill: var(--sink); }
 </style>
 
 </head><body><header class="top">
-  <button class="brand" id="brand" aria-label="Home"><span class="mk"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sunburst"><defs><radialGradient id="mb1" cx="50%" cy="62%" r="62%"><stop offset="0" stop-color="#d08a35"/><stop offset=".5" stop-color="#9c5418"/><stop offset="1" stop-color="#5a2c0c"/></radialGradient><linearGradient id="mp2" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fffdf7"/><stop offset=".35" stop-color="#e2ecf0"/><stop offset=".65" stop-color="#f4e2ee"/><stop offset="1" stop-color="#fffdf7"/></linearGradient></defs><rect x="45" y="12" width="10" height="34" rx="2" fill="#4a2a12" stroke="#6b4020" stroke-width=".6"/><path d="M43 3 H57 L59 15 H41 Z" fill="#2a1608" stroke="url(#mp2)" stroke-width="1.2"/><circle cx="39" cy="6" r="1.6" fill="url(#mp2)"/><circle cx="39" cy="10" r="1.6" fill="url(#mp2)"/><circle cx="61" cy="6" r="1.6" fill="url(#mp2)"/><circle cx="61" cy="10" r="1.6" fill="url(#mp2)"/><path d="M54 43 C61 43 69 45 76 48 L71 53 C69 57 71 61 78 62 L85 64 C86 80 72 97 50 97 C29 97 16 86 16 72 C16 62 21 56 23 50 C24 43 28 36 35 35 C42 34 45 40 41 43 C38 45 34 43 36 40 C38 39 40 41 39 42 C43 44 46 43 47 43 Z" fill="url(#mb1)" stroke="url(#mp2)" stroke-width="2.4"/><ellipse cx="50" cy="60" rx="7.5" ry="9" fill="#1c0d04" stroke="url(#mp2)" stroke-width="1.4"/><rect x="46" y="42" width="8" height="9" fill="#4a2a12"/><rect x="41" y="79" width="18" height="2.6" rx="1" fill="#1c0d04"/><path d="M44 92 H56 L54 96 H46 Z" fill="#e9b25a"/><line x1="46.4" y1="14" x2="44.60" y2="93" stroke="#f3ece0" stroke-width=".45" opacity=".9"/><line x1="47.4" y1="14" x2="46.15" y2="93" stroke="#f3ece0" stroke-width=".45" opacity=".9"/><line x1="49.4" y1="14" x2="47.70" y2="93" stroke="#f3ece0" stroke-width=".45" opacity=".9"/><line x1="50.4" y1="14" x2="49.25" y2="93" stroke="#f3ece0" stroke-width=".45" opacity=".9"/><line x1="52.0" y1="14" x2="50.80" y2="93" stroke="#f3ece0" stroke-width=".45" opacity=".9"/><line x1="53.0" y1="14" x2="52.35" y2="93" stroke="#f3ece0" stroke-width=".45" opacity=".9"/><line x1="54.8" y1="14" x2="53.90" y2="93" stroke="#f3ece0" stroke-width=".45" opacity=".9"/><line x1="55.8" y1="14" x2="55.45" y2="93" stroke="#f3ece0" stroke-width=".45" opacity=".9"/></svg></span><b>Sunburst</b></button>
+  <button class="brand" id="brand" aria-label="Home"><span class="mk"><svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sunburst"><defs><radialGradient id="mb1" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f0b45a"/><stop offset=".45" stop-color="#d08a35"/><stop offset=".8" stop-color="#9c5418"/><stop offset="1" stop-color="#5a2c0c"/></radialGradient><linearGradient id="mp2" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fffdf7"/><stop offset=".35" stop-color="#e2ecf0"/><stop offset=".65" stop-color="#f4e2ee"/><stop offset="1" stop-color="#fffdf7"/></linearGradient></defs><rect x="4" y="4" width="92" height="92" rx="22" fill="url(#mb1)"/><ellipse cx="50" cy="31" rx="9" ry="17" fill="url(#mp2)" stroke="#1c0d04" stroke-opacity=".35" stroke-width=".8" transform="rotate(0 50 50)"/><ellipse cx="50" cy="31" rx="9" ry="17" fill="url(#mp2)" stroke="#1c0d04" stroke-opacity=".35" stroke-width=".8" transform="rotate(90 50 50)"/><ellipse cx="50" cy="31" rx="9" ry="17" fill="url(#mp2)" stroke="#1c0d04" stroke-opacity=".35" stroke-width=".8" transform="rotate(180 50 50)"/><ellipse cx="50" cy="31" rx="9" ry="17" fill="url(#mp2)" stroke="#1c0d04" stroke-opacity=".35" stroke-width=".8" transform="rotate(270 50 50)"/><circle cx="71.21" cy="71.21" r="3.2" fill="url(#mp2)"/><circle cx="28.79" cy="71.21" r="3.2" fill="url(#mp2)"/><circle cx="28.79" cy="28.79" r="3.2" fill="url(#mp2)"/><circle cx="71.21" cy="28.79" r="3.2" fill="url(#mp2)"/><circle cx="50" cy="50" r="8" fill="#e9b25a" stroke="#1c0d04" stroke-width="2"/></svg></span><b>Sunburst</b></button>
   <nav class="nav" id="nav" aria-label="Sections"></nav>
   <button class="iconbtn" id="themebtn" aria-label="Sun or Moon"></button>
 </header>
@@ -456,6 +456,10 @@ function start() {
 const A = {ctx: null, out: null, parts: null, cache: new Map(), voices: Array(8).fill(null), timers: []};
 const PARTS = ['guitar', 'bass', 'chop', 'melody', 'click'];
 const midiAt = (c, f) => D.openMidi[c] + f;
+// an octave mandolin is a mandolin an octave down: the same tab and shapes, every pitch 12 lower, a longer neck and a
+// longer ring. The band stays at mandolin pitch; the notes you match by ear (Hear it) and the tuner follow the instrument.
+const octave = () => store.get('instrument', 'mandolin') === 'octave';
+const OCT = () => octave() ? -12 : 0;
 function audio() {
   if (!A.ctx) {
     try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}   // play with the iPad's silent switch on
@@ -515,8 +519,8 @@ function mstrum(frets, kind, t, dest) {
   order.forEach((c, i) => course(midiAt(c, frets[c]), t + i * gap, {gain: kind === 'X' ? .36 : kind === 'U' ? .2 : .28, kind: kind === 'X' ? 'mute' : 'ring', c, dest}));
 }
 const hearChord = (frets, kind = 'D') => { audio(); mstrum(frets, kind, A.ctx.currentTime + .02); };
-const hearNote = (m, gain = .42) => { audio(); course(m, A.ctx.currentTime + .02, {gain}); };
-const hearNotes = (ms, gap = .42, gain = .36) => { audio(); const t = A.ctx.currentTime + .02; ms.forEach((m, i) => course(m, t + i * gap, {gain})); };
+const hearNote = (m, gain = .42) => { audio(); course(m + OCT(), A.ctx.currentTime + .02, {gain}); };
+const hearNotes = (ms, gap = .42, gain = .36) => { audio(); const t = A.ctx.currentTime + .02; ms.forEach((m, i) => course(m + OCT(), t + i * gap, {gain})); };
 /* a tiny sequencer: events = [{at: seconds from start, fn(t), ui()}], optional loop length; onstop runs once when it ends or is stopped */
 const Seq = {id: 0, playing: false,
   stop() { this.id++; this.playing = false; A.timers.forEach(clearTimeout); A.timers = []; if (this.onstop) { const f = this.onstop; this.onstop = null; f(); } },
@@ -1138,7 +1142,8 @@ const Listen = {
       stats = scoreChop(on, result.expect.chop, lat);
       stats.decayS = stats.matchedAt.length ? median(stats.matchedAt.map(h => decay(x, Mic.sr, h + top - t0))) : null;
       v = verdict('chop', stats, {maxMs: ps.timingMs, hit: ps.hit});
-      if (v.ok && stats.decayS != null && stats.decayS > (ps.decayS ?? .25)) v = verdict('decay', {decay: stats.decayS}, {max: ps.decayS});
+      const maxDecay = (ps.decayS ?? .25) * (octave() ? 1.6 : 1);   // longer strings and a bigger body ring on through a good chop
+      if (v.ok && stats.decayS != null && stats.decayS > maxDecay) v = verdict('decay', {decay: stats.decayS}, {max: maxDecay});
     } else if (kind === 'tremolo') {
       stats = tremoloStats(on, beat, (drill && drill.sub) || 4);
       v = verdict('tremolo', stats, {cv: ps.cv});
@@ -1314,7 +1319,7 @@ function stepView(root, m, i) {
 }
 
 function soundOf(snd) {
-  if (snd.notes) return () => snd.notes.length === 1 && Array.isArray(snd.notes[0]) ? (audio(), snd.notes[0].forEach(n => course(n, A.ctx.currentTime + .02, {gain: .36}))) : hearNotes(snd.notes);
+  if (snd.notes) return () => snd.notes.length === 1 && Array.isArray(snd.notes[0]) ? (audio(), snd.notes[0].forEach(n => course(n + OCT(), A.ctx.currentTime + .02, {gain: .36}))) : hearNotes(snd.notes);
   if (snd.chords) return () => snd.chords.forEach((c, k) => setTimeout(() => { const ch = D.tuneChords[c]; hearChord(ch.open || ch.chop); }, k * 900));
   if (snd.tune) return () => { Seq.stop(); const t = D.tunes.find(x => x.id === snd.tune); play(tuneEvents(t, {bpm: (TYPE_BPM[t.type] || [80])[0], from: snd.bars[0], to: snd.bars[1]})); };
   if (snd.drill) return () => { Seq.stop(); const dr = D.drills[snd.drill]; play(drillEvents(dr, {bpm: dr.bpm[0], bars: 2})); };
@@ -1562,6 +1567,8 @@ function tunePlayer(root, id, {from = null, to = null, mode = 'sound'} = {}) {
      Double  two-note harmony — thirds and sixths up the scale — found inside the chop grips you already know */
 const FINGER = ['', 'index', 'middle', 'ring', 'pinky'];
 const KEYS12 = Object.keys(D.chopKeys);
+// a grip spanning four frets (first finger to pinky a fret apart each) is easy on a mandolin and a stretch on an octave mandolin
+const longReach = frets => { if (!octave()) return false; const f = frets.filter(x => x > 0); return Math.max(...f) - Math.min(...f) >= 3; };
 const openChord = n => D.chords.find(c => c.kind === 'open' && c.name === n);
 const rootsOf = (frets, root) => frets.map((f, c) => f >= 0 && (D.openMidi[c] + f) % 12 === root ? c : -1).filter(c => c >= 0);
 const BUILD_ORDER = [[1, 2], [3], [0]];                    // the middle pair first, then the E course, then the G
@@ -1648,7 +1655,7 @@ page('chords', {title: 'Chords', nav: true, render(root) {
           : `Add the ${FINGER[ch.fingers[cs[0]]]} on the ${D.courses[cs[0]]} course, fret ${ch.frets[cs[0]]}.${i === 2 ? ' That is the whole grip: no open string, so the hand can mute it.' : ''}`;
         return h('button', {class: 'panel bstep', 'data-frets': fr.join(','), on: {click: () => hearChord(fr, 'X')}},
           h('div', {class: 'kicker'}, `${shown.length} courses`), h('div', {html: chordBox(fr, {fingers: ch.fingers.map((f, c) => shown.includes(c) ? f : 0), roots: rootsOf(fr, ch.root), base: Math.min(...ch.frets)})}), h('p', {}, said)); });
-      return h('div', {class: 'buildup', 'data-chord': name}, h('h3', {}, `${name} chop · ${grip}`), h('div', {class: 'grid cols-3'}, ...steps));
+      return h('div', {class: 'buildup', 'data-chord': name}, h('h3', {}, `${name} chop · ${grip}`, longReach(ch.frets) ? h('span', {class: 'tag reach'}, 'long reach') : ''), h('div', {class: 'grid cols-3'}, ...steps));
     };
     // every key: three grips; the slider walks the key up the neck
     let q = store.get('chords.q', ''), ki = store.get('chords.key', KEYS12.indexOf('G'));
@@ -1657,13 +1664,15 @@ page('chords', {title: 'Chords', nav: true, render(root) {
       const k = KEYS12[ki], gD = D.chopKeys['G']['D-shape'][''].frets[1], kD = D.chopKeys[k]['D-shape'][''].frets[1], d = kD - gD;
       out.textContent = `${k}${q === 'm' ? 'm' : q} — ${d === 0 ? 'where G sits' : `the G grips ${Math.abs(d)} fret${Math.abs(d) === 1 ? '' : 's'} ${d > 0 ? 'higher' : 'lower'}`}`;
       boxes.replaceChildren(...Object.entries(D.chopKeys[k]).map(([grip, t]) => { const ch = t[q];
-        return h('button', {class: 'panel kgrip', on: {click: () => hearChord(ch.frets, 'X')}}, h('div', {class: 'kicker'}, grip), h('div', {html: chordBox(ch.frets, {fingers: ch.fingers, roots: rootsOf(ch.frets, ch.root), name: ch.name})})); }));
+        return h('button', {class: 'panel kgrip', on: {click: () => hearChord(ch.frets, 'X')}}, h('div', {class: 'kicker'}, grip), h('div', {html: chordBox(ch.frets, {fingers: ch.fingers, roots: rootsOf(ch.frets, ch.root), name: ch.name})}),
+          longReach(ch.frets) ? h('div', {class: 'row tags'}, h('span', {class: 'tag reach'}, 'long reach')) : ''); }));
     };
     const slider = h('input', {type: 'range', min: 0, max: 11, value: ki, on: {input: e => { ki = +e.target.value; store.set('chords.key', ki); drawKey(); }}});
     const qseg = h('div', {class: 'seg'}, ...[['', 'Major'], ['m', 'Minor'], ['7', '7th'], ['m7', 'm7']].map(([v, l]) =>
       h('button', {class: v === q ? 'on' : '', on: {click: e => { q = v; store.set('chords.q', v); qseg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === e.target)); drawKey(); }}}, l)));
     drawKey();
     return [h('p', {class: 'lede'}, 'A ', term('chop'), ' is a closed chord struck on the ', term('backbeat'), ' and choked at once — the mandolin’s snare drum. Build each grip a course at a time; tap any step to hear it.'),
+      octave() ? h('p', {class: 'small octnote'}, 'On an octave mandolin the frets sit much farther apart. Grips marked long reach cover four frets: every key has three grips, so take one without the mark, or leave out the note that stretches.') : '',
       build('G', g, 'D-shape'), build('C', cGrip, cGrip.grip),
       h('h2', {class: 'sub'}, 'Every key'), h('div', {class: 'panel'}, h('p', {}, 'No open strings means the grip moves anywhere. Two frets up is one key up: slide G up two frets and it is A.'),
         h('div', {class: 'row'}, qseg), h('label', {class: 'slide'}, slider, out)), boxes];
@@ -1861,7 +1870,7 @@ page('neck', {title: 'Neck', nav: true, render(root) {
         const marks = ok ? p.cells.map(([dc, df], i) => ({c: base + dc, f: start + df, label: deg ? p.degrees[i] : noteAt(base + dc, start + df), kind: p.degrees[i] === '1' ? 'root' : 'note'})) : [];
         showNeck(marks, {hi: Math.max(12, start + p.span)});
         view.__cells = marks.map(m => [m.c, m.f]);
-        note.textContent = ok ? `${p.name}. The root sits on the ${D.courses[rc]} course at fret ${fr}; the pattern covers frets ${start}–${start + p.span} with one finger a fret${p.span > 4 ? ' and a stretch' : ''}. No open strings, so it moves: slide it two frets and you are a whole step higher.`
+        note.textContent = ok ? `${p.name}. The root sits on the ${D.courses[rc]} course at fret ${fr}; the pattern covers frets ${start}–${start + p.span} with one finger a fret${p.span > 4 ? ' and a stretch' : ''}. No open strings, so it moves: slide it two frets and you are a whole step higher.${octave() ? ' On an octave mandolin that span is a big reach: many players use three fingers (1, 2 and 4, as a guitarist does) and shift rather than stretch.' : ''}`
           : `With the root on the ${lower ? 'lower' : 'upper'} course of the pair, the ${D.courses[rc]} course has no partner. Pick another course.`;
         refreshCtl();
       };
@@ -1905,13 +1914,18 @@ page('neck', {title: 'Neck', nav: true, render(root) {
    A mandolin has eight strings in four pairs, and a pair only sounds clean when its two strings agree. So: the eight
    strings one at a time against the needle (a finger mutes the partner), then each pair by ear and mic — two strings a
    hair apart beat against each other, a slow warble, and the warble stops when they match. */
+// midi is the mandolin's pitch (the tuner adds OCT()); the name carries the octave of the instrument you play: G3 or G2
+const openName = c => D.openNames[c].replace(/\d$/, d => d - (octave() ? 1 : 0));
 const TSTEPS = [
-  ...D.courses.flatMap((n, c) => [1, 2].map(k => ({id: n + k, c, kind: 'string', midi: D.openMidi[c], name: D.openNames[c],
-    how: k === 1 ? `Pluck one ${D.openNames[c]} string with a finger resting on its partner to mute it. Turn the peg until the needle sits in the middle.`
-                 : `Now the other ${D.openNames[c]} string, its partner muted. Match it to the first.`}))),
-  ...D.courses.map((n, c) => ({id: n, c, kind: 'course', midi: D.openMidi[c], name: D.openNames[c],
+  ...D.courses.flatMap((n, c) => [1, 2].map(k => ({id: n + k, c, kind: 'string', midi: D.openMidi[c], get name() { return openName(c); },
+    get how() { return k === 1 ? `Pluck one ${openName(c)} string with a finger resting on its partner to mute it. Turn the peg until the needle sits in the middle.`
+                               : `Now the other ${openName(c)} string, its partner muted. Match it to the first.`; }}))),
+  ...D.courses.map((n, c) => ({id: n, c, kind: 'course', midi: D.openMidi[c], get name() { return openName(c); },
     how: `Pluck both ${n} strings together and let them ring. If they are a hair apart they warble — a slow wah-wah. Nudge the second string until the warble slows and stops.`}))];
 const hzOf = m => 440 * Math.pow(2, (m - 69) / 12);
+// semitones from the target. An octave mandolin's low pairs are often strung in octaves, one string of the pair an octave
+// above the other, so on that instrument any octave of the note counts
+const offTarget = (m, target) => { const d = m - target; return octave() ? ((d + 6) % 12 + 12) % 12 - 6 : d; };
 const NOTE_SH = ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'A♭', 'A', 'B♭', 'B'];
 
 // the needle: −50 to +50 cents on an arc; in tune within 3
@@ -1961,7 +1975,7 @@ page('tuner', {title: 'Tuner', nav: true, render(root) {
     if (st.kind === 'string') {
       const x = Mic.grab(now - .095, now - .005), hz = x.length > 2048 ? yin(x, Mic.sr) : -1;
       if (hz <= 0) { held = 0; return; }
-      const m = toMidi(hz), c = (m - st.midi) * 100;
+      const m = toMidi(hz), c = offTarget(m, st.midi + OCT()) * 100;
       if (Math.abs(c) > 250) { const n = Math.round(m); hist = []; held = 0; show(null, null, `That is ${NOTE_SH[(n % 12 + 12) % 12]} — this step wants ${st.name}.`); return; }
       hist.push(c); if (hist.length > 5) hist.shift();
       const md = median(hist), ok = Math.abs(md) <= 3;
@@ -1973,7 +1987,7 @@ page('tuner', {title: 'Tuner', nav: true, render(root) {
         const t0 = beatWait - 3.4; beatWait = null;
         const x = Mic.grab(t0, t0 + 3.3), a = Math.round(Mic.sr * .25), hz = x.length > a + 4096 ? yin(x.subarray(a, a + 4096), Mic.sr) : -1;
         if (hz <= 0) { show(null, null, 'Nothing rang long enough. Pluck the pair firmly and let it ring for three seconds.'); return; }
-        if (Math.abs(toMidi(hz) - st.midi) > .5) { const n = Math.round(toMidi(hz)); show(null, null, `That is ${NOTE_SH[(n % 12 + 12) % 12]} — tune each ${st.name} string to the needle first, then come back to the pair.`); return; }
+        if (Math.abs(offTarget(toMidi(hz), st.midi + OCT())) > .5) { const n = Math.round(toMidi(hz)); show(null, null, `That is ${NOTE_SH[(n % 12 + 12) % 12]} — tune each ${st.name} string to the needle first, then come back to the pair.`); return; }
         const b = beatHz(x, Mic.sr, hz);
         if (b == null) { show(null, null, 'Nothing rang long enough. Pluck the pair firmly and let it ring for three seconds.'); return; }
         show(null, b, b < .3 ? 'Steady: the two strings agree.' : `About ${b.toFixed(1)} beats a second — nudge the second string until the warble stops.`);
@@ -1992,9 +2006,14 @@ page('tuner', {title: 'Tuner', nav: true, render(root) {
   const stop = () => { clearInterval(timer); timer = null; Mic.stop(); listen.textContent = 'Listen'; listen.classList.remove('on'); show(null, null, 'Tap Listen, then pluck.'); };
   onLeave(() => { if (timer) { clearInterval(timer); timer = null; Mic.stop(); } });
 
+  const inst = store.get('instrument', 'mandolin');
+  const instSeg = h('div', {class: 'seg instrument'}, ...[['mandolin', 'Mandolin'], ['octave', 'Octave mandolin']].map(([v, l]) =>
+    h('button', {'data-v': v, class: v === inst ? 'on' : '', on: {click: () => { if (v !== inst) { store.set('instrument', v); if (timer) stop(); go('tuner'); } }}}, l)));
   root.append(
     h('div', {class: 'kicker'}, 'Eight strings, four pairs'), h('h1', {class: 'title'}, 'Tune up'),
     h('p', {class: 'lede'}, 'Each string to the needle, then each pair (each ', term('course'), ') until it stops warbling. A pair a few cents apart sounds sour even when each string looks close.'),
+    h('div', {class: 'row'}, h('span', {class: 'small'}, 'I play'), instSeg),
+    octave() ? h('p', {class: 'small octnote'}, 'Octave mandolin: the same G D A E an octave down, so the needle and Hear it follow your instrument. The tab, chord shapes and tunes are unchanged. If your G and D pairs are strung in octaves, tune each string to its note and judge those pairs by ear: the pair check listens for a warble between two strings at the same pitch.') : '',
     h('div', {class: 'tuner'}, h('div', {class: 'grid cols-2'},
       h('div', {class: 'glass tunerface'}, dial, readout, h('div', {class: 'row'}, listen, hear)),
       h('div', {class: 'panel'}, h('h3', {}, 'Steps'), steps, how,
