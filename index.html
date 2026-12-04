@@ -323,12 +323,15 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -.01
 .scalesteps button { border: 1px solid var(--rule-ink); background: rgba(42, 22, 8, .06); color: inherit; border-radius: var(--r-md); padding: 8px 12px; font: 600 14px var(--body); cursor: pointer; }
 .scalesteps button.on { background: var(--pearl); color: var(--wood); border-color: var(--gold); }
 
-/* Home: the nav is empty while every section is hidden; the reference sits under the tuner */
+/* Home: the nav hides itself if every section is hidden; one card from around the book sits under the tuner */
 .nav:empty { display: none; }
 .nav:empty + #themebtn { margin-left: auto; }
-.reference { margin-top: 28px; display: grid; gap: 12px; }
-.reference > * { min-width: 0; }               /* let the neck scroll inside its panel on a phone */
-.reference h3 { margin: 6px 0 0; }
+.nugget { margin-top: 20px; display: grid; gap: 10px; justify-items: start; min-width: 0; }
+.nugget > * { min-width: 0; max-width: 100%; }
+.nugget h3 { margin: 0; }
+.nugget .neckview { justify-self: stretch; }
+.nugbox { border: 0; background: none; padding: 0; cursor: pointer; }
+.nugbox svg { width: 150px; height: auto; }
 
 /* ---------------------------------------------------------------- drawings (draw.js): inked on spruce, gold roots, pearl for what is sounding */
 svg.draw { display: block; max-width: 100%; height: auto; overflow: visible; font-family: var(--body); }
@@ -427,9 +430,9 @@ function modal(...kids) {
 /* ---------------------------------------------------------------- pages and the router: #id or #id/arg */
 const PAGES = [];
 const PAGE_ORDER = ['home', 'continue', 'course', 'tunes', 'chords', 'rhythm', 'neck', 'tuner'];
-// off the nav for now (Trevor, 3 Dec 2026: a basic book, Home = the tuner + reference). Still built and tested, and go()
-// still opens them; only the nav and a typed or restored #hash can't reach them. Take a page out of this list to bring it back.
-const HIDDEN = ['continue', 'course', 'tunes', 'chords', 'rhythm', 'neck', 'tuner'];
+// off the nav for now (Trevor, 3 Dec 2026: Home is the tuner; Tunes waits for a Memos-style rebuild). Still built and tested,
+// and go() still opens them; only the nav and a typed or restored #hash can't reach them. Take a page out to bring it back.
+const HIDDEN = ['continue', 'course', 'tunes', 'tuner'];
 let current = null, leaving = [];
 function page(id, def) { PAGES.push({id, ...def}); PAGES.sort((a, b) => PAGE_ORDER.indexOf(a.id) - PAGE_ORDER.indexOf(b.id)); }
 const onLeave = fn => leaving.push(fn);          // a page registers what to stop (audio, mic) when you go elsewhere
@@ -1424,21 +1427,36 @@ page('continue', {title: 'Continue', nav: false, render(root) {
         h('button', {class: 'btn tuneup', on: {click: () => go('tuner')}}, 'Tune up'))));
 }});
 
-const natural = (c, f) => D.board[c][f].name.replace(/-?\d+$/, '');
+// one thing from around the book, picked at random each time you open Home: a chord from a family, or a scale in first
+// position. Tap the chord or press Hear it; the link opens the page it comes from, on that chord or scale.
+const cap = t => t.charAt(0).toUpperCase() + t.slice(1);
+const pick = xs => xs[Math.floor(Math.random() * xs.length)];
+const bareName = (c, f) => D.board[c][f].name.replace(/-?\d+$/, '');
+const rootsIn = (frets, root) => frets.map((f, k) => f >= 0 && (D.openMidi[k] + f) % 12 === root ? k : -1).filter(k => k >= 0);
+const NUGGETS = {
+  chord() {
+    const fam = pick(D.families), c = pick(fam.chords);
+    return [h('div', {class: 'kicker'}, `A chord · ${fam.name}`), h('h3', {}, c.name),
+      h('button', {class: 'nugbox', 'aria-label': `hear ${c.name}`, on: {click: () => hearChord(c.frets, 'D')}, html: chordBox(c.frets, {fingers: c.fingers, roots: rootsIn(c.frets, c.root)})}),
+      h('p', {class: 'small'}, cap(c.blurb || fam.blurb), '. Tap the chart to hear it; the gold dots are the root.'),
+      h('button', {class: 'btn ghost small', on: {click: () => { store.set('chords.fam', fam.id); go('chords'); }}}, `All the ${fam.name.toLowerCase()} chords`)];
+  },
+  scale() {
+    const S = pick(D.scales), key = pick(Object.keys(D.openRuns[S.id])), r = D.openRuns[S.id][key], rpc = midiAt(...r.root) % 12;
+    const marks = r.run.map(([c, f, m]) => ({c, f, label: bareName(c, f), kind: m % 12 === rpc ? 'root' : 'note'}));
+    return [h('div', {class: 'kicker'}, 'A scale · first position'), h('h3', {}, `${key} ${S.name}`),
+      h('div', {class: 'neckview', html: neck({lo: 0, hi: 7, marks})}),
+      h('p', {class: 'small'}, `${r.octaves === 2 ? 'Two octaves' : 'One octave'} in first position, open strings included. The gold notes are ${key}, the root.`),
+      h('div', {class: 'row'}, h('button', {class: 'btn small', on: {click: () => play(runEvents(r.run, {bpm: 100, dir: 'updown', click: false, oct: OCT()}))}}, 'Hear it'),
+        h('button', {class: 'btn ghost small', on: {click: () => { store.set('neck.mode', 'scales'); store.set('neck.step', 'first'); store.set('neck.scale', S.id); store.set('neck.key', key); go('neck'); }}}, 'Practise it on the Neck'))];
+  }};
 page('home', {title: 'Home', nav: false, render(root) {
-  tunerView(root);
-  const marks = [0, 1, 2, 3].flatMap(c => [...Array(8)].map((_, f) => ({c, f, label: natural(c, f), kind: natural(c, f).length > 1 ? 'ghost' : 'note'})));
-  const chord = n => { const c = D.chords.find(x => x.kind === 'open' && x.name === n), roots = c.frets.map((f, k) => (D.openMidi[k] + f) % 12 === c.root ? k : -1).filter(k => k >= 0);
-    return h('button', {class: 'panel ocard', 'data-name': n, on: {click: () => hearChord(c.frets, 'D')}},
-      h('div', {html: chordBox(c.frets, {fingers: c.fingers, roots, name: n})}), h('p', {}, c.blurb)); };
-  root.append(h('section', {class: 'reference'},
-    h('div', {class: 'kicker'}, 'Reference'),
-    h('div', {class: 'panel refneck'}, h('h3', {}, 'The notes in first position'),
-      h('p', {class: 'small'}, 'Open strings to the 7th fret, E on top. The natural notes are solid; sharps and flats are the dashed rings between them. Each course is a fifth above the one below, so its 7th fret is the next course open.'),
-      h('div', {class: 'neckview', html: neck({lo: 0, hi: 7, marks})})),
-    h('h3', {}, 'First chords'),
-    h('p', {class: 'small'}, 'Tap one to hear it. Learn them in this order: each reuses a shape from the one before. The gold dots are the root.'),
-    h('div', {class: 'grid cards refchords'}, ...D.openOrder.map(chord))));
+  tunerView(root, {setup: false});
+  const card = h('div', {class: 'panel nugget'});
+  const draw = () => { Seq.stop(); const kind = pick(Object.keys(NUGGETS)); card.dataset.kind = kind;
+    card.replaceChildren(...NUGGETS[kind](), h('button', {class: 'btn ghost small another', on: {click: draw}}, 'Show another')); };
+  onLeave(() => Seq.stop());
+  draw(); root.append(card);
 }});
 
 /* ---- p_course.js ---- */
@@ -2170,7 +2188,7 @@ function dialSVG(cents, ok) {
 }
 
 page('tuner', {title: 'Tuner', nav: true, render: root => tunerView(root)});
-function tunerView(root) {                                // Home shows it too
+function tunerView(root, {setup = true} = {}) {           // Home shows it too, without the bridge card
   let sel = Math.min(TSTEPS.length - 1, Math.max(0, store.get('tuner.step', 0))), timer = null, hist = [], held = 0, lastT = 0, lastPluck = -9, beatWait = null;
   const done = new Set(store.get('tuner.done', []));
   const steps = h('div', {class: 'tsteps'}), how = h('p', {class: 'how'}), dial = h('div', {class: 'dialbox'});
@@ -2247,7 +2265,7 @@ function tunerView(root) {                                // Home shows it too
       h('div', {class: 'glass tunerface'}, dial, readout, h('div', {class: 'row'}, listen, hear)),
       h('div', {class: 'panel'}, h('h3', {}, 'Steps'), steps, how,
         h('p', {class: 'small'}, 'G is the lowest pair, nearest your chin; E the highest. Tune up to each note, from below, so the string settles in the nut.'))),
-    h('div', {class: 'panel setup'}, h('div', {class: 'kicker'}, 'Before you tune'), h('h3', {}, 'The bridge only stands by the strings'),
+    !setup ? '' : h('div', {class: 'panel setup'}, h('div', {class: 'kicker'}, 'Before you tune'), h('h3', {}, 'The bridge only stands by the strings'),
       h('ul', {},
         h('li', {}, h('b', {}, 'Floating bridge. '), 'Nothing glues the bridge down; the strings hold it. If it shifts, every note goes out of tune.'),
         h('li', {}, h('b', {}, 'One string at a time. '), 'Change strings one by one so the bridge never loses its pressure.'),
