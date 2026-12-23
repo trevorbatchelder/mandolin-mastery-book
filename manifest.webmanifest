@@ -4,7 +4,7 @@
  "id": ".",
  "start_url": ".",
  "lang": "en",
- "description": "Sunburst \u2014 a tune-first mandolin course: fiddle tunes by ear, the chop, tremolo and pick direction scored as you play, an eight-string tuner and a backing band.",
+ "description": "Sunburst \u2014 a mandolin practice book: an eight-string tuner, chords, rhythm drills and scales, scored as you play.",
  "display": "standalone",
  "orientation": "any",
  "categories": [
@@ -27,16 +27,16 @@
  ],
  "shortcuts": [
   {
-   "name": "Course",
-   "url": "./#course"
+   "name": "Chords",
+   "url": "./#chords"
   },
   {
-   "name": "Tunes",
-   "url": "./#tunes"
+   "name": "Rhythm",
+   "url": "./#rhythm"
   },
   {
-   "name": "Tuner",
-   "url": "./#tuner"
+   "name": "Scales",
+   "url": "./#scales"
   }
  ]
 }
