@@ -137,7 +137,8 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; letter-spacing: -.01
 @media (max-width: 700px) {
   body { font-size: 16px; }
   .top { flex-wrap: wrap; padding-left: 16px; padding-right: 16px; }
-  .nav { order: 3; width: 100%; margin-left: 0; }
+  .nav { order: 3; width: 100%; margin-left: 0; gap: 2px; overflow: hidden; }
+  .nav button { flex: 1 1 0; min-width: 0; padding: 8px 2px; font-size: clamp(12px, 3.7vw, 15px); }
   .main { padding-left: 16px; padding-right: 16px; }
   .panel { padding: 16px; border-radius: var(--r-lg); }
   .lede { font-size: 18px; }
@@ -468,7 +469,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') ddClose(); }
 
 /* ---------------------------------------------------------------- pages and the router: #id (anything else opens the page you used last) */
 const PAGES = [];
-const PAGE_ORDER = ['chords', 'rhythm', 'scales', 'memos'];
+const PAGE_ORDER = ['chords', 'scales', 'rhythm', 'memos'];
 let current = null, leaving = [];
 function page(id, def) { PAGES.push({id, ...def}); PAGES.sort((a, b) => PAGE_ORDER.indexOf(a.id) - PAGE_ORDER.indexOf(b.id)); }
 const onLeave = fn => leaving.push(fn);          // a page registers what to stop (audio, mic) when you go elsewhere
@@ -3228,7 +3229,7 @@ function notesLine(r) {
 /* ---------------------------------------------------------------- the page */
 const memoView = {song: null};                       // the song that is open (null: the shelf); kept across the tuner sheet
 
-page('memos', {title: 'Memos', render(root) {
+page('memos', {title: 'Create', render(root) {
   const box = h('div', {class: 'memos'}); root.append(box);
   let alive = true, tick = 0;
   onLeave(() => { alive = false; clearInterval(tick); memoStop(); memoRedraw = () => {}; });   // a take in progress is kept: go() closes the mic, which ends the recorder, which saves
@@ -3270,7 +3271,7 @@ page('memos', {title: 'Memos', render(root) {
       if (await MemoDB.saveSong(s)) { memoView.song = s.id; draw(); window.scrollTo(0, 0); } else toast('Could not save.'); }}}, 'New song');
     const cards = songs.slice().sort((a, b) => b.created - a.created).map(s => h('button', {class: 'panel memo-song', 'data-id': s.id, on: {click: () => { memoStop(); memoView.song = s.id; draw(); window.scrollTo(0, 0); }}},
       h('b', {}, s.name), h('span', {class: 'small'}, partsLine(songParts(s, memos)))));
-    return [h('h1', {class: 'title'}, 'Memos'), recorder(null),
+    return [h('h1', {class: 'title'}, 'Create'), recorder(null),
       h('div', {class: 'memo-list memo-loose'}, loose.map(m => memoRow(m, {songs}))),
       h('div', {class: 'row memo-songshead'}, h('h2', {class: 'sub'}, 'Songs'), newSong),
       h('div', {class: 'memo-songs'}, cards)];
@@ -3302,7 +3303,7 @@ page('memos', {title: 'Memos', render(root) {
       m.song = song.id; song.order = [...parts.map(p => p.id), m.id]; await MemoDB.saveMemo(m); await MemoDB.saveSong(song); draw(); }}},
       h('option', {value: ''}, 'Add a memo'), looseOnes.map(m => h('option', {value: m.id}, `${memoLabel(m)} · ${memoLen(m.secs)}`))) : '';
     dragOrder(list, async order => { song.order = order; await MemoDB.saveSong(song); parts.sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id)); });
-    return [h('div', {class: 'row memo-back'}, h('button', {class: 'btn ghost small', on: {click: () => { memoStop(); memoView.song = null; draw(); window.scrollTo(0, 0); }}}, '‹ Memos')),
+    return [h('div', {class: 'row memo-back'}, h('button', {class: 'btn ghost small', on: {click: () => { memoStop(); memoView.song = null; draw(); window.scrollTo(0, 0); }}}, '‹ Create')),
       h('div', {class: 'row memo-songtop'}, title, h('button', {class: 'iconbtn memo-songdots', 'aria-label': 'Song options', on: {click: () => { more.hidden = !more.hidden; }}}, '⋯')), more,
       h('div', {class: 'memo-sum small'}, partsLine(parts)), recorder(song), list,
       h('div', {class: 'row memo-actions'}, parts.length ? playAll : '', parts.length ? h('button', {class: 'btn ghost small memo-share', on: {click: () => memoShare(memoFiles(rows().map(r => parts.find(p => p.id === r.dataset.id)).filter(Boolean)), song.name)}}, 'Save to Files') : '', add)];
