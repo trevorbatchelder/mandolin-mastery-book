@@ -416,6 +416,138 @@ svg.draw text { fill: var(--sink); }
 .draw.tab text.finger { font: 600 11px var(--body); fill: var(--sink2); }
 .draw.tab text.shtext { font: 700 10px var(--body); fill: var(--gold-ink); }
 
+
+/* ================================================================ KOA-SESSION PORT: the iPad layout system (from Fretloom pwa/src/pad.css and the Chords, Scales and Right hand iPad rules)
+   From 760 px wide a page is a stage and panels that fill the screen under the top bar (--kavail, set in kFit()).
+   The stage is spruce (what you read and play from); the panels are smoked glass (what you steer with). */
+@media (min-width: 760px) {
+  .main:has(.kpage) { padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+  .kpage { --kavail: max(480px, calc(var(--kvh, 100vh) - var(--ktop, 70px) - 22px - env(safe-area-inset-bottom))); height: var(--kavail); display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+  .ktools { flex: none; display: flex; align-items: center; gap: 10px 18px; flex-wrap: wrap; }
+  .kbody { flex: 1 1 0; min-height: 0; display: flex; }
+  .kpad { flex: 1 1 0; min-width: 0; min-height: 0; display: grid; gap: 12px; }
+  .kpad > * { min-width: 0; min-height: 0; }
+  .kpad-stage.panel { padding: 14px 16px; border-radius: var(--r-lg); display: flex; gap: 18px; }
+  .kpad-panel { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; border-radius: var(--r-lg); }
+  .kpad-panel.glass { padding: 10px 12px; }
+  .kpad-label { flex: none; font: 700 11px/1.25 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+  .kpad-label b { color: var(--ink); letter-spacing: .06em; }
+  .panel .kpad-label { color: var(--gold-ink); } .panel .kpad-label b { color: var(--sink); }
+  .kpad-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .kpad-head .btn.small, .khead .btn.small { padding: 5px 13px; font-size: 13px; }
+  .kslot { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
+  .kcapo { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+  .kcapo .seg button, .ktools .seg button { padding: 7px 13px; }
+  .kmood { margin: 0; font: italic 400 15px/1.3 var(--display); color: var(--sink2); }
+
+  /* the open lists: every item, the one showing in pearl */
+  .kpad-list { flex: 1 1 0; min-height: 0; display: grid; gap: 2px; grid-auto-rows: minmax(38px, auto); align-content: start; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .kpad-list button { border: 0; background: none; color: inherit; text-align: left; padding: 5px 10px; border-radius: var(--r-md); cursor: pointer;
+    display: flex; flex-direction: column; justify-content: center; gap: 1px; min-width: 0; }
+  .kpad-list button b { font: 600 15px/1.2 var(--body); }
+  .kpad-list button small { font-size: 12.5px; line-height: 1.2; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kpad-list button.on { background: var(--pearl); color: var(--wood); }
+  .kpad-list button.on small { color: var(--wood); opacity: .72; }
+  .kpad .btn:not(.ghost) { color: var(--wood); }   /* .panel .small would tint the pearl buttons' labels */
+  .kkeys { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
+  .kkeys button { border: 1px solid var(--glass-edge); background: rgba(255, 240, 210, .06); color: inherit; border-radius: var(--r-md); padding: 6px 2px; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 0; min-width: 0; }
+  .kkeys button b { font: 700 16px/1.15 var(--body); }
+  .kkeys button small { font-size: 11px; color: var(--mute); }
+  .kkeys button.on { background: var(--pearl); color: var(--wood); border-color: var(--gold); }
+  .kkeys button.on small { color: var(--wood); opacity: .72; }
+
+  /* cards that take the size of the box they are given: the chord box fills what its one line leaves */
+  .kfit { flex: 1 1 0; min-width: 0; min-height: 0; display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 7px; }
+  .kcard { border: 0; cursor: pointer; font: inherit; color: var(--sink); min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 1px;
+    padding: 5px 3px 4px; border-radius: var(--r-md); background: rgba(42, 22, 8, .05); box-shadow: inset 0 0 0 1px var(--rule-ink); transition: transform .25s var(--spring), box-shadow .2s, background .2s; }
+  .kcard.panel { background-color: var(--spruce); background-image: repeating-linear-gradient(90deg, var(--grain) 0 3px, transparent 3px 13px); padding: 5px 3px 4px; border-radius: var(--r-md); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35), 0 6px 16px rgba(0, 0, 0, .28); }
+  .kcard:active { transform: scale(.97); }
+  .kcard .kd { position: relative; flex: 1 1 0; min-height: 0; }
+  .kcard .kd svg { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+  .kcard .ksub { flex: none; font: 600 11px/1.2 var(--body); color: var(--sink2); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kcard .ksub:empty { display: none; }
+  .kcard.cur { box-shadow: 0 0 0 3px var(--gold), 0 6px 16px rgba(0, 0, 0, .28); background-color: rgba(233, 178, 90, .16); }
+  .kcard.lit { background-color: rgba(233, 178, 90, .38); box-shadow: 0 0 0 3px var(--gold-ink); }
+  .kcard.panel.cur { background-color: color-mix(in srgb, var(--spruce) 72%, var(--gold)); }
+  .kcard.panel.lit { background-color: color-mix(in srgb, var(--spruce) 55%, var(--gold)); }
+
+  /* the stage: one chord large with what it is made of, and its family beside it */
+  .kbigbox { flex: 0 0 34%; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+  .kcard.kbig { flex: 1 1 0; background: none; box-shadow: none; padding: 0; }
+  .kcard.kbig.cur { box-shadow: none; background: none; }
+  .kcard.kbig .ksub { font-size: 14px; }
+  .kfacts { flex: none; display: grid; grid-template-columns: auto auto; justify-content: center; gap: 3px 12px; margin: 0; align-items: baseline; }
+  .kfacts dt { font: 700 10.5px/1.2 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--gold-ink); }
+  .kfacts dd { margin: 0; display: flex; font: 600 16px/1.2 var(--mono); color: var(--sink); }
+  .kfacts dd span { width: 2em; text-align: center; }
+  .kfacts dd.tones { font-family: var(--display); font-weight: 600; gap: 2px; }
+  .kfacts dd.tones span { width: auto; min-width: 2em; }
+  .kfam { flex: 1 1 0; min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: 8px; }
+  .khead { flex: none; display: flex; align-items: baseline; gap: 4px 14px; flex-wrap: wrap; }
+  .khead h2 { font-size: 30px; color: var(--sink); }
+  .khead .btn { margin-left: auto; align-self: center; }
+
+  /* Open, upright: the stage, then families, same root, the key */
+  .kpad-open { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "stage stage stage" "fams same key"; }
+  .kpad-open .kpad-stage { grid-area: stage; } .kp-fams { grid-area: fams; } .kp-same { grid-area: same; } .kp-key { grid-area: key; }
+  /* Chop, upright: the stage, the quality across, then the build and the keys */
+  .kpad-chop { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto minmax(0, .62fr); grid-template-areas: "stage stage" "qual qual" "build keys"; }
+  .kpad-chop .kpad-stage { grid-area: stage; } .kp-qual { grid-area: qual; } .kp-keys { grid-area: keys; } .kp-build { grid-area: build; }
+  .kp-keys .kkeys { flex: 1 1 0; grid-auto-rows: minmax(44px, 76px); align-content: start; }
+  /* Double stops: thirds over sixths */
+  .kpad-double { grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); }
+  .kp-ds .kcard .ksub { white-space: normal; }
+
+  /* Scales: the stage (the scale, what is in it, the neck from the nut, the tab, the strip), the panels under it */
+  .kpad-scales { grid-template-columns: minmax(0, .9fr) minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto auto;
+    grid-template-areas: "stage stage stage" "key scale step" "lab scale step"; }
+  .kpad-scales .kslot, .kpad-scales .kpad-list { flex: none; overflow: visible; }
+  .kpad-scales .kpad-stage { grid-area: stage; flex-direction: column; gap: 10px; }
+  .kp-key { grid-area: key; } .kp-scale { grid-area: scale; } .kp-step { grid-area: step; } .kp-lab { grid-area: lab; }
+  .ks-title { font-size: 34px; color: var(--sink); }
+  .ks-in { flex: none; display: flex; gap: 6px; flex-wrap: wrap; }
+  .ks-in span { display: flex; flex-direction: column; align-items: center; min-width: 46px; padding: 4px 8px; border-radius: var(--r-md); background: rgba(42, 22, 8, .07); box-shadow: inset 0 0 0 1px var(--rule-ink); }
+  .ks-in span.root { background: rgba(233, 178, 90, .35); box-shadow: inset 0 0 0 1.5px var(--gold-ink); }
+  .ks-in small { font: 600 11px/1.2 var(--mono); color: var(--sink2); }
+  .ks-in b { font: 600 19px/1.15 var(--display); color: var(--sink); }
+  .kpad-scales .neckview { flex: 1 1 0; min-height: 90px; position: relative; overflow: hidden; }
+  .kpad-scales .neckview svg { position: absolute; inset: 0; width: 100%; height: 100%; min-width: 0; max-height: none; max-width: none; }
+  .kpad-scales .neckrun { flex: none; }
+  .kpad-scales .pstrip { position: static; flex: none; box-shadow: none; background: rgba(42, 22, 8, .06); }
+  .kstep .kpad-list { flex: none; }
+  .kstep .row { gap: 6px; } .kstep .small { color: var(--mute); }
+  .kstep .seg button { padding: 6px 10px; font-size: 13px; }
+  .kp-lab .seg { align-self: flex-start; }
+  .kp-lab .seg { flex-wrap: nowrap; }
+  .kp-lab .seg button { padding: 6px 9px; font-size: 13px; }
+  .kpad-scales .neckrun svg.draw { width: min(100%, calc(var(--bars, 2) * 420px)); }
+
+  /* Rhythm: the drill on the stage, every drill and the band open beside it */
+  .kpad-rhythm { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto auto; grid-template-areas: "stage stage" "drills drills" "band band"; }
+  .kr-stage { grid-area: stage; display: flex; flex-direction: column; justify-content: center; }
+  .kr-stage > .drill { flex: 1 1 0; min-height: 0; max-width: none; align-content: space-evenly; overflow-y: auto; }
+  .kr-stage .drill .pickbox svg { max-height: 190px; }
+  .kr-sec .kpad-list, .kp-drills > .kslot { flex: none; }
+  .kpad-rhythm .kp-drills > .kslot { overflow: visible; }
+  .kp-drills { grid-area: drills; } .kp-band { grid-area: band; flex-direction: row; align-items: center; flex-wrap: wrap; gap: 10px 16px; }
+  .kp-drills > .kslot { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; overflow-y: auto; }
+  .kr-sec { display: flex; flex-direction: column; gap: 4px; min-height: 0; }
+  .kr-sec .kpad-label { color: var(--ink2); }
+  .kmix { gap: 6px; }
+  .kp-band .btn:not(.ghost) { color: var(--wood); }
+}
+@media (min-width: 760px) and (orientation: landscape) {
+  .kpad-open { grid-template-columns: minmax(0, 1fr) 250px 230px; grid-template-rows: minmax(0, 1fr) minmax(0, 200px); grid-template-areas: "stage same fams" "key key fams"; }
+  .kpad-chop { grid-template-columns: minmax(0, 1fr) 300px; grid-template-rows: auto minmax(0, 1fr) minmax(0, .55fr); grid-template-areas: "stage qual" "stage keys" "build keys"; }
+  .kpad-scales { grid-template-columns: minmax(0, 1fr) 236px 236px; grid-template-rows: auto minmax(0, 1fr) auto;
+    grid-template-areas: "stage key scale" "stage step scale" "stage step lab"; }
+  .kpad-scales .kp-key .kkeys { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .kpad-rhythm { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; grid-template-areas: "stage drills" "stage band"; }
+  .kp-drills > .kslot { grid-template-columns: minmax(0, 1fr); }
+  .kp-band { flex-direction: column; align-items: flex-start; }
+}
+/* ================================================================ end KOA-SESSION PORT (iPad) */
 </style>
 
 </head><body><header class="top">
@@ -1454,6 +1586,7 @@ function chopFor(d, scale) {
 }
 
 page('chords', {title: 'Chords', nav: true, render(root) {
+  if (KPAD.matches) return kChordsPad(root);   // KOA-SESSION PORT: the iPad's stage and panels (kChordsPad, below the Scales page)
   let tab = store.get('chords.tab', 'open');
   const body = h('div', {class: 'chordbody'});
   const tabs = h('div', {class: 'seg tabs'}, ...[['open', 'Open'], ['chop', 'Chop'], ['double', 'Double stops']].map(([id, label]) =>
@@ -1636,6 +1769,7 @@ function drillCard(id, show) {
 const playBand = (res, o) => play(res, o);   // the card's own button is called play
 
 page('rhythm', {title: 'Rhythm', nav: true, render(root) {
+  if (KPAD.matches) return kRhythmPad(root);   // KOA-SESSION PORT: the iPad's stage and panels (kRhythmPad)
   onLeave(() => Seq.stop());
   const box = h('div', {class: 'drillone'});
   const show = id => { Seq.stop(); ddClose(); store.set('rhythm.drill', id); box.replaceChildren(drillCard(id, show)); };
@@ -1660,6 +1794,7 @@ const keyPc = k => { const r = D.openRuns.major[k].root; return (D.openMidi[r[0]
 const degreeOf = (scale, key, midi) => { const S = D.scales.find(s => s.id === scale); return S.degrees[S.steps.indexOf(((midi - keyPc(key)) % 12 + 12) % 12)]; };
 
 page('scales', {title: 'Scales', render(root) {
+  const kp = KPAD.matches ? kScalesPad() : null;   // KOA-SESSION PORT: on the iPad the choices are open panels (kScalesPad)
   const view = h('div', {class: 'neckview'}), run = h('div', {class: 'neckrun'}), pick = h('div', {class: 'ddrow scalepick'}), feel = h('p', {class: 'feel'}), stripBox = h('div', {class: 'stripbox'});
   let strip = null;
   const setStrip = s => { if (strip) strip.stop(); strip = s; stripBox.replaceChildren(...(s ? [s.el] : [])); };
@@ -1736,6 +1871,7 @@ page('scales', {title: 'Scales', render(root) {
     // every choice redraws the page, which closes the drop-down it was made in
     const S = D.scales.find(s => s.id === scale);
     ddClose();
+    if (kp) kp.fill({key, scale, step, label, extra, set, S}); else   // KOA-SESSION PORT
     pick.replaceChildren(
       dropdown(`${key} ${SCALE_LABEL[scale]}`, () => [segOf('keyseg', NECK_KEYS.map(k => [k, k]), key, v => set('key', v)), segOf('scaleseg', D.scales.map(s => [s.id, SCALE_LABEL[s.id]]), scale, v => set('scale', v))], {cls: 'scaledd'}),
       dropdown(SCALE_STEPS.find(([id]) => id === step)[1], () => [
@@ -1745,9 +1881,247 @@ page('scales', {title: 'Scales', render(root) {
     if (!got) { setStrip(null); showNeck([]); run.innerHTML = ''; return; }   // the strip first: stopping it redraws its own run
     showRun({...got, marks: marksOf(got.cells, got.degs, got.fingers, got.shifts), key: 'neck.scales.' + step});
   };
-  root.append(h('div', {class: 'panel neckpanel'}, pick, feel, view, run, stripBox));
+  root.append(kp ? kp.mount(view, run, stripBox) : h('div', {class: 'panel neckpanel'}, pick, feel, view, run, stripBox));   // KOA-SESSION PORT: kp.mount on the iPad
   draw();
 }});
+
+/* ================================================================ KOA-SESSION PORT: the iPad layout system (from Fretloom pwa/src/pad.css and pwa/src/chordspad.js)
+   From 760 px wide, Chords, Scales and Rhythm are a stage and open panels that fill the screen under the top bar
+   (--kavail); a phone (under 760 px) keeps the pages above untouched. Nothing musical is decided here: every shape is the
+   mandolin's own (D.chords, D.families, D.chordsInKey, D.chopKeys, D.double), on the courses G3 D4 A4 E5. */
+const KPAD = matchMedia('(min-width: 760px)'), KWIDE = matchMedia('(min-width: 760px) and (orientation: landscape)');
+for (const q of [KPAD, KWIDE]) q.addEventListener('change', () => { if (['chords', 'scales', 'rhythm'].includes(current)) go(current); });
+// the room under the top bar (the page's --kavail in CSS): the window (--kvh) less where #main starts (--ktop), its padding and the home bar
+function kFit() { const m = $('#main'), st = document.documentElement.style; st.setProperty('--kvh', innerHeight + 'px'); st.setProperty('--ktop', (m ? m.offsetTop : 64) + 'px'); }
+addEventListener('resize', kFit); addEventListener('orientationchange', () => setTimeout(kFit, 250)); addEventListener('load', kFit);
+if (document.fonts) document.fonts.ready.then(kFit); kFit();
+
+const kQ = name => name.replace(/^[A-G][♯♭]?/, '').replace(/\/.*/, '');          // a chord's quality: what follows its root
+const kMinor = name => /^m(?!aj)/.test(kQ(name));
+const kRootName = c => (c.name.match(/^[A-G][♯♭]?/) || [PC_NAMES[c.root]])[0];
+const kMood = feel => (feel || '').split(' · ')[0];
+const kPanel = (cls, label, ...kids) => h('div', {class: 'kpad-panel glass ' + cls}, h('div', {class: 'kpad-label', html: label}), ...kids);
+const kList = (items, cur, onPick, cls = '') => h('div', {class: 'kpad-list ' + cls}, ...items.map(([id, t, m]) =>
+  h('button', {'data-v': id, class: String(id) === String(cur) ? 'on' : '', on: {click: () => onPick(id)}}, h('b', {}, t), m ? h('small', {}, m) : null)));
+const kSeg = (cls, items, cur, onPick) => h('div', {class: 'seg ' + cls}, ...items.map(([v, l]) =>
+  h('button', {'data-v': v, class: String(v) === String(cur) ? 'on' : '', on: {click: () => onPick(v)}}, l)));
+
+// how many columns let n cards sit largest in a box `ratio` times as wide as it is tall (a card is `aspect` as wide as tall)
+function kCols(n, ratio = 1.4, aspect = .74) {
+  let best = 1, top = 0;
+  for (let c = 1; c <= n; c++) { const s = Math.min(ratio / c / aspect, 1 / Math.ceil(n / c)); if (s > top + 1e-9) { top = s; best = c; } }
+  return best;
+}
+// a grid of cards that takes the size of its box: the column count follows the box as it changes
+const kRO = new ResizeObserver(es => es.forEach(e => { const b = e.target, w = b.clientWidth, hh = b.clientHeight, n = b.children.length;
+  if (w && hh && n) b.style.setProperty('--n', kCols(n, w / hh, +(b.dataset.aspect || .74))); }));
+const kFitGrid = (cls, cards, aspect) => { const g = h('div', {class: 'kfit ' + cls, 'data-aspect': aspect || null}, ...cards); kRO.observe(g); return g; };
+
+// a card: the mandolin's chord box, filling the card, with one line under it
+function kCard(c, {sub = '', name = c.name, cls = '', box = null} = {}) {
+  const b = h('button', {class: 'kcard ' + cls, 'data-name': name, type: 'button'},
+    h('div', {class: 'kd', html: box || chordBox(c.frets, {fingers: c.fingers, roots: rootsOf(c.frets, c.root), name})}), h('div', {class: 'ksub'}, sub));
+  return b;
+}
+// the chord's notes, by interval from its root, spelled as the book spells them (c.notes, course by course)
+function kTones(c) {
+  const seen = new Map();
+  c.frets.forEach((f, i) => { if (f < 0) return; const pc = (D.openMidi[i] + f) % 12; if (!seen.has(pc)) seen.set(pc, (c.notes && c.notes[i]) || noteAt(i, f)); });
+  return [...seen.entries()].sort((a, b) => (a[0] - c.root + 12) % 12 - (b[0] - c.root + 12) % 12).map(x => x[1]);
+}
+// the stage: the chord large, and under it what it is made of, course by course
+function kBig(c, sub = '') {
+  const card = kCard(c, {sub, cls: 'kbig'});
+  card.addEventListener('click', () => hearChord(c.frets, c.kind === 'chop' ? 'X' : 'D'));
+  const row = (k, cells, cls = '') => [h('dt', {}, k), h('dd', {class: cls}, ...cells.map(x => h('span', {}, String(x))))];
+  return [card, h('dl', {class: 'kfacts'},
+    ...row('Notes', kTones(c), 'tones'),
+    ...row('Course', D.courses),
+    ...row('Fret', c.frets.map(f => f < 0 ? '×' : f)),
+    ...row('Finger', c.frets.map((f, i) => f < 0 ? '×' : f === 0 ? '○' : (c.fingers || [])[i] || '·')))];
+}
+
+// the shape the book plays a chord with: first position where it has one, then the families, then the lowest chop grip
+function kShape(root, q) {
+  const all = [...D.chords, ...D.families.flatMap(f => f.chords)];
+  const hit = all.find(x => x.root === root && x.q === q && x.kind === 'open') || all.find(x => x.root === root && x.q === q);
+  if (hit) return hit;
+  const t = D.chopKeys[PC_NAMES[root]], grips = t ? Object.values(t).map(g => g[q]).filter(Boolean).sort((a, b) => Math.max(...a.frets) - Math.max(...b.frets)) : [];
+  return grips[0] || null;
+}
+// every chord the book has on one root, as the families run; Major, Minor, 7 and m7 never go missing (the chop grips hold every root)
+const K_FILL = {major: '', minor: 'm', seventh: '7', minor7: 'm7'};
+function kSameRoot(root) {
+  const seen = new Set(), out = [];
+  for (const f of D.families) {
+    let got = f.chords.filter(c => c.root === root);
+    if (!got.length && f.id in K_FILL) { const s = kShape(root, K_FILL[f.id]); if (s) got = [s]; }
+    for (const c of got) if (!seen.has(c.name)) { seen.add(c.name); out.push({c, fam: f.name}); }
+  }
+  return out;
+}
+// the chords of the key a chord is I (or i) of: D.chordsInKey, the relative major's rows from vi for a minor key, and its V7
+const K_KEY = Object.fromEntries(Object.entries(D.chordsInKey).map(([k, K]) => [K.rows[0].pcs[0], k]));
+const K_MINOR_ROMAN = ['i', 'ii°', 'III', 'iv', 'v', 'VI', 'VII'];
+function kKey(pc, minor) {
+  if (!minor) { const K = D.chordsInKey[K_KEY[pc]];
+    return {name: K_KEY[pc], chords: [...K.rows.map(r => ({c: r.shape, name: r.name, num: r.roman})), {c: K.V7.shape, name: K.V7.name, num: 'V7'}]}; }
+  const K = D.chordsInKey[K_KEY[(pc + 3) % 12]], rows = [5, 6, 0, 1, 2, 3, 4].map(i => K.rows[i]);
+  const out = rows.map((r, i) => ({c: r.shape, name: r.name, num: K_MINOR_ROMAN[i]}));
+  const v7 = kShape((pc + 7) % 12, '7');
+  if (v7) out.push({c: v7, name: v7.name, num: 'V7'});
+  return {name: rows[0].name.replace(/m$/, '') + ' minor', chords: out};
+}
+
+/* ---------------------------------------------------------------- Chords on the iPad: the tools row, then Open, Chop or Double stops */
+function kChordsPad(root) {
+  let tab = store.get('chords.tab', 'open');
+  const tools = h('div', {class: 'ktools'}), body = h('div', {class: 'kbody'});
+  const wrap = h('div', {class: 'kpage kchords'}, tools, body);
+  onLeave(() => Seq.stop());
+  const draw = () => { Seq.stop(); ddClose();
+    tools.replaceChildren(kSeg('tabs', [['open', 'Open'], ['chop', 'Chop'], ['double', 'Double stops']], tab, v => { tab = v; store.set('chords.tab', v); draw(); }));
+    body.replaceChildren(({open: kOpen, chop: kChop, double: kDouble}[tab] || kOpen)(tools, draw)); };
+  root.append(wrap); draw();
+}
+
+// Open: the stage (one chord large beside its family), the families, the same root, the key
+function kOpen(tools, redraw) {
+  const FAMS = [{id: 'first', name: 'First chords', mood: D.openOrder.join(' '), chords: D.openOrder.map(openChord)},
+    ...D.families.map(f => ({id: f.id, name: f.name, mood: kMood(f.feel), chords: f.chords}))];
+  let famId = store.get('chords.fam', 'first'), capo = store.get('chords.capo', 0);
+  const f = FAMS.find(x => x.id === famId) || FAMS[0];
+  let sel = Math.min(store.get('chords.sel.' + f.id, 0), f.chords.length - 1);
+  const sounds = c => capo ? `sounds ${PC_NAMES[(c.root + capo) % 12]}${kQ(c.name)}` : '';
+  tools.append(h('div', {class: 'kcapo'}, h('span', {class: 'kpad-label'}, 'Capo'),
+    kSeg('capo', [0, 1, 2, 3, 4, 5].map(n => [n, n ? String(n) : 'none']), capo, v => { store.set('chords.capo', +v); redraw(); })));
+  const big = h('div', {class: 'kbigbox'}), sameLab = h('div', {class: 'kpad-label'}), keyLab = h('div', {class: 'kpad-label'});
+  const sameBox = h('div', {class: 'kslot'}), keyBox = h('div', {class: 'kslot'});
+  let cur = null;
+  const light = name => $$('[data-name]', pad).forEach(el => el.classList.toggle('cur', el.dataset.name === name));
+  const stage = c => { big.replaceChildren(...kBig(c, sounds(c))); light(c.name); };
+  const pick = (c, from) => {
+    cur = c; Seq.stop();
+    if (from !== 'key') { const K = kKey(c.root, kMinor(c.name));
+      keyLab.innerHTML = `In the key of <b>${K.name}</b>`;
+      keyBox.replaceChildren(kFitGrid('kkey', K.chords.map(k => { const b = kCard(k.c, {name: k.name, sub: k.num, cls: 'panel'}); b.addEventListener('click', () => { hearChord(k.c.frets); pick({...k.c, name: k.name}, 'key'); }); return b; })));
+      keyPlay.onclick = () => { if (Seq.playing) return Seq.stop();
+        const order = K.chords.slice(0, 7), cards = $$('.kkey .kcard');
+        playShapes(order.map(k => k.c.frets), {onBar: i => { cards.forEach((b, j) => b.classList.toggle('lit', j === i)); if (i >= 0) stage({...order[i].c, name: order[i].name}); },
+          onStop: () => stage(cur)}); }; }
+    if (from !== 'same') { const all = kSameRoot(c.root);
+      sameLab.innerHTML = `Same root <b>${kRootName(c)}</b>`;
+      sameBox.replaceChildren(kFitGrid('ksame', all.map(({c: k, fam}) => { const b = kCard(k, {sub: fam, cls: 'panel'}); b.addEventListener('click', () => { hearChord(k.frets); pick(k, 'same'); }); return b; }))); }
+    stage(c);
+  };
+  const keyPlay = h('button', {class: 'btn small', type: 'button'}, 'Play the key');
+  const cards = f.chords.map((c, i) => { const b = kCard(c, {sub: sounds(c)}); b.addEventListener('click', () => { hearChord(c.frets); store.set('chords.sel.' + f.id, i); pick(c, 'fam'); }); return b; });
+  const famPlay = h('button', {class: 'btn small', type: 'button', on: {click: () => { if (Seq.playing) return Seq.stop();
+    famPlay.textContent = 'Stop';
+    playShapes(f.chords.map(c => c.frets), {onBar: i => { cards.forEach((b, j) => b.classList.toggle('lit', j === i)); if (i >= 0) stage(f.chords[i]); },
+      onStop: () => { famPlay.textContent = 'Play'; stage(cur); }}); }}}, 'Play');
+  const pad = h('div', {class: 'kpad kpad-open'},
+    h('div', {class: 'kpad-stage panel'}, big,
+      h('div', {class: 'kfam'}, h('div', {class: 'khead'}, h('h2', {}, f.name), h('p', {class: 'kmood'}, f.mood), famPlay), kFitGrid('kfamgrid', cards))),
+    kPanel('kp-fams', 'Families', kList(FAMS.map(x => [x.id, x.name, x.mood]), f.id, v => { store.set('chords.fam', v); redraw(); })),
+    h('div', {class: 'kpad-panel glass kp-same'}, sameLab, sameBox),
+    h('div', {class: 'kpad-panel glass kp-key'}, h('div', {class: 'kpad-head'}, keyLab, keyPlay), keyBox));
+  pick(f.chords[Math.max(0, sel)], 'fam');
+  return pad;
+}
+
+// Chop: one key's grip large, its three grips beside it, built course by course; the quality and the twelve keys open
+function kChop(tools, redraw) {
+  let q = store.get('chords.q', ''), ki = store.get('chords.key', KEYS12.indexOf('G')), grip = store.get('chords.grip', 'D-shape');
+  const k = KEYS12[ki] || 'G', T = D.chopKeys[k];
+  if (!T[grip] || !T[grip][q]) grip = Object.keys(T).find(g => T[g][q]) || 'D-shape';
+  const QS = [['', 'Major'], ['m', 'Minor'], ['7', '7th'], ['m7', 'm7']];
+  const ch = T[grip][q], set = (key, v) => { store.set(key, v); redraw(); };
+  const reach = c => longReach(c.frets) ? 'long reach' : '';
+  const grips = Object.entries(T).map(([g, t]) => { const c = t[q]; const b = kCard(c, {name: c.name, sub: [g, reach(c)].filter(Boolean).join(' · '), cls: g === grip ? 'cur' : ''});
+    b.addEventListener('click', () => { hearChord(c.frets, 'X'); set('chords.grip', g); }); return b; });
+  let shown = [];
+  const steps = BUILD_ORDER.map(cs => { shown = shown.concat(cs); const on = [...shown], fr = ch.frets.map((f, c) => on.includes(c) ? f : -1);
+    const b = kCard({...ch, frets: fr}, {name: `${on.length} courses`, box: chordBox(fr, {fingers: ch.fingers.map((f, c) => on.includes(c) ? f : 0), roots: rootsOf(fr, ch.root), base: Math.min(...ch.frets), name: `${on.length} courses`}), cls: 'panel'});
+    b.addEventListener('click', () => hearChord(fr, 'X')); return b; });
+  const keys = KEYS12.map((kk, i) => { const lo = Math.min(...D.chopKeys[kk]['D-shape'][''].frets);
+    return h('button', {class: i === ki ? 'on' : '', 'data-v': kk, type: 'button', on: {click: () => set('chords.key', i)}}, h('b', {}, kk), h('small', {}, `fret ${lo}`)); });
+  const big = h('div', {class: 'kbigbox'}, ...kBig(ch, grip));
+  return h('div', {class: 'kpad kpad-chop'},
+    h('div', {class: 'kpad-stage panel'}, big,
+      h('div', {class: 'kfam'}, h('div', {class: 'khead'}, h('h2', {}, `${ch.name} chop`)), kFitGrid('kgrips', grips))),
+    kPanel('kp-qual', 'Quality', kSeg('quals', QS, q, v => set('chords.q', v))),
+    kPanel('kp-keys', 'Key · where the D-shape sits', h('div', {class: 'kkeys'}, ...keys)),
+    kPanel('kp-build', `Build it · <b>${ch.name}</b>`, kFitGrid('kbuild', steps)));
+}
+
+// Double stops: the thirds and the sixths of a key, each in the chop grip that holds it (chopFor), the key open in the tools row
+function kDouble(tools, redraw) {
+  let key = store.get('chords.dsKey', 'G'); if (!D.double[key]) key = 'G';
+  const KEYS = Object.keys(D.double).filter(k => ['G', 'D', 'A', 'C', 'F'].includes(k)), ds = D.double[key];
+  tools.append(h('div', {class: 'kcapo'}, h('span', {class: 'kpad-label'}, 'Key'), kSeg('dskeys', KEYS.map(k => [k, k]), key, v => { store.set('chords.dsKey', v); redraw(); })));
+  const section = (kind, title) => {
+    const spots = ds[kind].map(d => { const f = chopFor(d, ds.scale);
+      return f ? {fr: f.ch.frets, lit: [f.c, f.c + 1], pair: [[f.c, f.ch.frets[f.c]], [f.c + 1, f.ch.frets[f.c + 1]]], say: `in the ${f.ch.name} chop`}
+               : {fr: [0, 1, 2, 3].map(c => c === d.mel[0] ? d.mel[1] : c === d.harm[0] ? d.harm[1] : -1), lit: [d.mel[0], d.harm[0]], pair: [d.mel, d.harm], say: 'first position'}; });
+    const ring = (sp, t, dur) => { course(midiAt(...sp.pair[0]), t, {gain: .34, dur}); course(midiAt(...sp.pair[1]), t + .01, {gain: .3, dur}); };
+    const cards = ds[kind].map((d, i) => { const sp = spots[i], nm = d.notes.join(' + ');
+      const b = kCard({frets: sp.fr, root: -1}, {name: nm, sub: `${ds.scale[i]} · ${sp.say}`, box: chordBox(sp.fr, {lit: sp.lit, name: nm}), cls: 'panel'});
+      b.addEventListener('click', () => { audio(); ring(sp, A.ctx.currentTime + .02); }); return b; });
+    const playB = h('button', {class: 'btn small', type: 'button', on: {click: () => { if (Seq.playing) return Seq.stop(); audio();
+      Seq.run(spots.map((sp, i) => ({at: i * .5, fn: t => ring(sp, t, .45), ui: () => cards.forEach((c, k) => c.classList.toggle('lit', k === i))})), 0, () => cards.forEach(c => c.classList.remove('lit'))); }}}, 'Play');
+    return h('div', {class: 'kpad-panel glass kp-ds'}, h('div', {class: 'kpad-head'}, h('div', {class: 'kpad-label', html: `${title} · <b>${key}</b>`}), playB), kFitGrid('kdsrow', cards));
+  };
+  return h('div', {class: 'kpad kpad-double'}, section('third', 'Thirds'), section('sixth', 'Sixths'));
+}
+
+/* ---------------------------------------------------------------- KOA-SESSION PORT: Scales on the iPad (from Fretloom's "Scales on the iPad (760 px and wider)" section, on pwa/src/pad.css)
+   The Scales page works out the run as it always has (p_scales.js) and hands its choices here: the stage is the key and
+   scale, what is in it, the neck from the nut, the tab and the strip; the panels hold open what the phone keeps in its two
+   drop-downs. */
+const K_LET = 'CDEFGAB', K_NAT = [0, 2, 4, 5, 7, 9, 11];
+// a scale's notes spelled from the key's letter: degree n takes the letter n − 1 steps up, then its sharp or flat
+function kSpell(key, deg, pc) {
+  const n = parseInt(deg.replace(/[^\d]/g, ''), 10), li = (K_LET.indexOf(key[0]) + n - 1) % 7, d = (pc - K_NAT[li] + 12) % 12;
+  return K_LET[li] + ({0: '', 1: '♯', 2: '𝄪', 11: '♭', 10: '𝄫'}[d] ?? '?');
+}
+function kScalesPad() {
+  const title = h('h2', {class: 'ks-title'}), feel = h('p', {class: 'kmood'}), inside = h('div', {class: 'ks-in'});
+  const pKey = h('div', {class: 'kslot'}), pScale = h('div', {class: 'kslot'}), pStep = h('div', {class: 'kslot kstep'}), pLab = h('div', {class: 'kslot'});
+  return {
+    mount(view, run, stripBox) {
+      return h('div', {class: 'kpage'}, h('div', {class: 'kpad kpad-scales'},
+        h('div', {class: 'kpad-stage panel'}, h('div', {class: 'khead'}, title, feel), inside, view, run, stripBox),
+        kPanel('kp-key', 'Key', pKey), kPanel('kp-scale', 'Scale', pScale), kPanel('kp-step', 'Step', pStep), kPanel('kp-lab', 'Labels', pLab)));
+    },
+    fill({key, scale, step, label, extra, set, S}) {
+      title.textContent = `${key} ${S.name}`; feel.textContent = S.feel;
+      const kp = keyPc(key);
+      inside.replaceChildren(...S.steps.map((t, i) => h('span', {class: S.degrees[i] === '1' ? 'root' : ''}, h('small', {}, S.degrees[i]), h('b', {}, kSpell(key, S.degrees[i], (kp + t) % 12)))));
+      pKey.replaceChildren(h('div', {class: 'kkeys'}, ...NECK_KEYS.map(k => h('button', {class: k === key ? 'on' : '', 'data-v': k, type: 'button', on: {click: () => set('key', k)}}, h('b', {}, k)))));
+      pScale.replaceChildren(kList(D.scales.map(s => [s.id, SCALE_LABEL[s.id], s.degrees.join(' ')]), scale, v => set('scale', v)));
+      pStep.replaceChildren(kList(SCALE_STEPS, step, v => set('step', v)), ...extra);
+      pLab.replaceChildren(kSeg('labelseg', [['deg', 'Degrees'], ['note', 'Notes'], ['finger', 'Fingers']], label, v => set('label', v)));
+    }};
+}
+
+/* ---------------------------------------------------------------- KOA-SESSION PORT: Rhythm on the iPad (from Fretloom's "RIGHT HAND ON THE IPAD" section, on pwa/src/pad.css)
+   The drill on the stage as the phone has it (drillCard), with every drill open beside it by section and the band's mix open. */
+function kRhythmPad(root) {
+  onLeave(() => Seq.stop());
+  const stage = h('div', {class: 'kpad-stage kr-stage'}), list = h('div', {class: 'kslot'});
+  const show = id => { Seq.stop(); ddClose(); store.set('rhythm.drill', id); stage.replaceChildren(drillCard(id, show));
+    const passed = store.get('passed.drills', []);
+    list.replaceChildren(...RHYTHM_SECTIONS.map(([name, ids]) => h('div', {class: 'kr-sec'}, h('div', {class: 'kpad-label'}, name),
+      kList(ids.map(d => [d, D.drills[d].title + (passed.includes(d) ? ' ✓' : ''), `${D.drills[d].meter || '4/4'} · ${D.drills[d].chords ? D.drills[d].chords.join(' ') : D.drills[d].chord}`]), id, show)))); };
+  const lat = h('button', {class: 'btn small ghost', type: 'button', on: {click: () => calibrate().then(ms => lat.textContent = `Latency ${ms} ms`)}}, `Latency ${store.get('latency', 0)} ms`);
+  const mix = MIX_PARTS.map(([p, l]) => { const b = h('button', {'data-part': p, type: 'button', class: 'btn small' + (store.get('mix.' + p, 1) ? '' : ' ghost'),
+    on: {click: () => { const on = !store.get('mix.' + p, 1); setPart(p, on ? 1 : 0); b.classList.toggle('ghost', !on); }}}, l); return b; });
+  root.append(h('div', {class: 'kpage'}, h('div', {class: 'kpad kpad-rhythm'}, stage,
+    kPanel('kp-drills', 'Drills', list), kPanel('kp-band', 'Band', h('div', {class: 'row kmix'}, ...mix), lat))));
+  show(DRILL_ORDER.includes(store.get('rhythm.drill')) ? store.get('rhythm.drill') : DRILL_ORDER[0]);
+}
+/* ================================================================ end KOA-SESSION PORT (iPad) */
 
 /* ---- compass/pitch-engine.js ---- */
 /* Song Compass — pitch engine (Phase 1).
