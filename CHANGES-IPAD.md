@@ -87,3 +87,35 @@ The tools row holds Open / Chop / Double stops and, depending on the tab, Capo o
   - every shape the iPad pages can show (all of `D.families`, `D.chords` and `D.chopKeys`, plus the key panels for all 24 keys), 579 shapes in all;
   - the notes were worked out on G3 D4 A4 E5 and compared with an independent table of qualities;
   - all are chord tones.
+
+## Round 2 (2026-12-25)
+
+Search `index.html` for `KOA-SESSION PORT (round 2)`. Every change is listed below, with the source file it belongs in.
+
+**Chords: Families moves into a drop-down** (`pwa/src/` iPad Chords block, the same place as `kOpen`)
+- `kOpen`: a `dropdown(...)` labelled *Families · <name>* now sits in the tools row, between the tabs and Capo. Its panel lists every family with its mood line, and picking one does what the old Families panel did. The `kp-fams` panel is removed.
+- `kCard`: new `head` option. The chord name is drawn as 18 px type above the box, and the box has no name of its own. Same root and In the key of use it.
+- CSS (iPad block):
+  - `.kpad-open`: portrait areas are `"stage stage" "same key"`; landscape is `"stage same" "key same"` (Same root spans the full height, 400 px wide).
+  - `.kfamdd` / `.kfamlist` style the drop-down; `.kcard .kname` styles the bigger names.
+
+**Scales: ten more** (book data, `build_book.py`, beside the seven scales; the block after `SCALE_LABEL`)
+- New scales: Phrygian, Lydian, Locrian, Harmonic minor, Melodic minor, Phrygian dominant, Major blues, Hungarian minor, Whole tone, Diminished (whole–half). Each has degrees, steps, a feel line and a where line.
+- Each scale's `openRuns`, `patterns`, `positions` and `shifts` are generated at load by the rules the book's data follows.
+  - Checked in Node against the seven existing scales: all 84 first-position runs come out identical, and so do all 43 patterns (cells, span, octave fingers).
+  - Positions start on a scale note under finger 1 on the G course, at least two frets apart, with a 7-fret window. They match the existing data where the start fret is the same (303 of 401), but the book sometimes picks other start frets. Generating these in `build_book.py` instead would give its own choices.
+  - Patterns hold at most four notes a course, so the eight-note Diminished never needs a fifth finger.
+- `K_SCALE_GROUPS`: the iPad Scale panel shows Basics / Modes / Colours, two to a row (`.ksgroup`, `.ksg-grid`). Ionian and Aeolian select Major and Minor; nothing is duplicated.
+- The phone's scale drop-down lists all 17 scales.
+
+**Rhythm: the teaching view** (`p_rhythm.js`, before `drillCard`, plus `workshop.css`)
+- `rhythmView(dr, id, patOf, subOf)` replaces the pick row in `drillCard` (`tv.lit` and `tv.reset` where `pickRow` was called). It shows:
+  - the four courses, G at the top as you look down at the mandolin, so a downstroke moves down the picture;
+  - the left hand: the chop grip from `D.bandChords[…].chop`, or the drill's notes;
+  - a pick that sweeps the struck courses down or up, with the struck strings lit;
+  - on a chop, the grip pressed for the stroke and then fading (✕ let go);
+  - one bar on a count line (↓ ↑ ✕ – and > on chops and on 6/8's 1 and 4), the sounding step lit;
+  - ‹ Step ›, which plays one stroke at a time with its sound;
+  - three cues per drill (`RT_CUES`).
+- `drillCard`: a **Slow** toggle (half tempo, never under 40). Play now runs every chord of a change (`bars: dr.chords.length`), so G C D G plays all four bars.
+- CSS: the `.rt-*` rules, in their own block after the iPad block.

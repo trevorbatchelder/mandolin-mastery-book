@@ -489,8 +489,25 @@ svg.draw text { fill: var(--sink); }
   .khead .btn { margin-left: auto; align-self: center; }
 
   /* Open, upright: the stage, then families, same root, the key */
-  .kpad-open { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "stage stage stage" "fams same key"; }
-  .kpad-open .kpad-stage { grid-area: stage; } .kp-fams { grid-area: fams; } .kp-same { grid-area: same; } .kp-key { grid-area: key; }
+  .kpad-open { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); grid-template-rows: minmax(0, .95fr) minmax(0, 1fr); grid-template-areas: "stage stage" "same key"; }
+  .kpad-open .kpad-stage { grid-area: stage; } .kp-same { grid-area: same; } .kp-key { grid-area: key; }
+  /* round 2: the Families drop-down (between the tabs and the capo); its panel lists every family with its mood */
+  .kfamdd { position: relative; }
+  .kfamdd > .ddbtn { padding: 6px 16px; }
+  .kfam-lab { display: flex; flex-direction: column; line-height: 1.1; }
+  .kfam-lab small { font: 700 10px/1.2 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+  .dd.open .kfam-lab small { color: var(--gold-ink); }
+  .kfamdd .ddpanel { width: 360px; max-width: 80vw; padding: 8px; }
+  .kfamlist { display: grid; gap: 2px; }
+  .kfamlist button { border: 0; background: none; color: var(--sink); text-align: left; padding: 8px 12px; border-radius: var(--r-md); cursor: pointer; display: flex; flex-direction: column; gap: 1px; }
+  .kfamlist button b { font: 600 16px/1.2 var(--body); }
+  .kfamlist button small { font-size: 13px; line-height: 1.25; color: var(--sink2); }
+  .kfamlist button.on { background: var(--pearl); color: var(--wood); }
+  .kfamlist button.on small { color: var(--wood); opacity: .72; }
+  .kfamlist button:not(.on):hover { background: rgba(42, 22, 8, .07); }
+  /* round 2: bigger names on the panels' cards */
+  .kp-same .kcard .ksub, .kp-key .kcard .ksub { font-size: 13px; }
+  .kcard .kname { flex: none; font: 700 18px/1.1 var(--display); text-align: center; color: var(--sink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   /* Chop, upright: the stage, the quality across, then the build and the keys */
   .kpad-chop { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto minmax(0, .62fr); grid-template-areas: "stage stage" "qual qual" "build keys"; }
   .kpad-chop .kpad-stage { grid-area: stage; } .kp-qual { grid-area: qual; } .kp-keys { grid-area: keys; } .kp-build { grid-area: build; }
@@ -519,6 +536,12 @@ svg.draw text { fill: var(--sink); }
   .kstep .row { gap: 6px; } .kstep .small { color: var(--mute); }
   .kstep .seg button { padding: 6px 10px; font-size: 13px; }
   .kp-lab .seg { align-self: flex-start; }
+  /* round 2: the Scale panel in groups, two to a row */
+  .ksgroup { display: flex; flex-direction: column; gap: 3px; }
+  .ksg-lab { font: 700 10px/1.2 var(--body); letter-spacing: .14em; text-transform: uppercase; color: var(--ink2); opacity: .8; margin-top: 2px; }
+  .ksg-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
+  .ksg-grid button { border: 0; background: rgba(255, 240, 210, .06); color: inherit; text-align: left; padding: 6px 8px; border-radius: var(--r-md); cursor: pointer; font: 600 13.5px/1.15 var(--body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ksg-grid button.on { background: var(--pearl); color: var(--wood); }
   .kp-lab .seg { flex-wrap: nowrap; }
   .kp-lab .seg button { padding: 6px 9px; font-size: 13px; }
   .kpad-scales .neckrun svg.draw { width: min(100%, calc(var(--bars, 2) * 420px)); }
@@ -538,7 +561,7 @@ svg.draw text { fill: var(--sink); }
   .kp-band .btn:not(.ghost) { color: var(--wood); }
 }
 @media (min-width: 760px) and (orientation: landscape) {
-  .kpad-open { grid-template-columns: minmax(0, 1fr) 250px 230px; grid-template-rows: minmax(0, 1fr) minmax(0, 200px); grid-template-areas: "stage same fams" "key key fams"; }
+  .kpad-open { grid-template-columns: minmax(0, 1fr) minmax(0, 400px); grid-template-rows: minmax(0, 1fr) minmax(0, 250px); grid-template-areas: "stage same" "key same"; }
   .kpad-chop { grid-template-columns: minmax(0, 1fr) 300px; grid-template-rows: auto minmax(0, 1fr) minmax(0, .55fr); grid-template-areas: "stage qual" "stage keys" "build keys"; }
   .kpad-scales { grid-template-columns: minmax(0, 1fr) 236px 236px; grid-template-rows: auto minmax(0, 1fr) auto;
     grid-template-areas: "stage key scale" "stage step scale" "stage step lab"; }
@@ -548,6 +571,50 @@ svg.draw text { fill: var(--sink); }
   .kp-band { flex-direction: column; align-items: flex-start; }
 }
 /* ================================================================ end KOA-SESSION PORT (iPad) */
+/* ================================================================ KOA-SESSION PORT (round 2): the rhythm teaching view (belongs in workshop.css, beside .drill)
+   The board is drawn in fixed instrument colours (a dark neck, pale strings) on either theme; the count line and the cues
+   take the panel's ink. */
+.rt { display: flex; flex-direction: column; gap: 10px; min-width: 0; min-height: 0; width: 100%; }
+.rt-cues { margin: 0; padding: 0 0 0 1.2em; text-align: left; justify-self: stretch; font: 500 15px/1.35 var(--body); color: var(--sink); display: grid; gap: 2px; }
+.rt-cues li::marker { color: var(--gold-ink); }
+.rt-board { position: relative; min-height: 0; }
+.rt-board svg { display: block; width: 100%; height: auto; }
+.rt-wood { fill: #3b2412; }
+.rt-top { fill: #d9a45c; opacity: .55; } .rt-hole { fill: #1c1108; opacity: .9; }
+.rt-fret { stroke: #c9b48c; stroke-width: 3; } .rt-nut { stroke: #efe3c8; stroke-width: 9; }
+.rt-inlay { fill: #e9dcc0; opacity: .55; }
+.rt-fnum, .rt-cname { font: 700 18px/1 var(--body); fill: var(--sink2); } .rt-cname { font-size: 24px; fill: var(--sink); }
+.rt-course line { stroke: #d9cdb2; stroke-width: 2.2; transition: stroke .12s, stroke-width .12s; }
+.rt-course.hit line { stroke: var(--gold); stroke-width: 4.5; }
+.rt-dot circle { fill: #f3ece0; stroke: #2a1608; stroke-width: 3; transition: opacity .12s, fill .12s; }
+.rt-dot circle.open { fill: none; stroke: #f3ece0; }
+.rt-dot.faint circle { opacity: .35; }
+.rt-dot.lit circle { fill: var(--gold); opacity: 1; }
+.rt-dot.grip circle { fill: var(--gold); }
+.rt-dot.grip.rel circle { fill: #f3ece0; opacity: .38; }
+.rt-pick path { fill: var(--gold); stroke: #2a1608; stroke-width: 3; }
+.rt-say { font: 800 24px/1 var(--body); fill: var(--sink); } .rt-say.mute { fill: var(--bad); }
+.rt-line { display: grid; grid-template-columns: repeat(var(--n, 8), minmax(0, 1fr)); gap: 3px; }
+.rt-step { display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 4px 0 5px; border-radius: 10px; background: rgba(42, 22, 8, .06); min-width: 0; transition: background .1s; }
+.rt-step.beat { background: rgba(42, 22, 8, .12); }
+.rt-step .acc { font: 800 13px/1 var(--body); color: var(--gold-ink); min-height: 13px; }
+.rt-step b { font: 800 26px/1.05 var(--body); color: var(--sink); }
+.rt-step.chop b { color: var(--bad); }
+.rt-step.rest b { opacity: .3; }
+.rt-step small { font: 700 12px/1.1 var(--mono); color: var(--sink2); }
+.rt-step.now { background: var(--gold); } .rt-step.now b, .rt-step.now small, .rt-step.now .acc { color: var(--wood); }
+.rt-stepper { display: flex; align-items: center; gap: 8px; justify-content: center; }
+.rt-stepper .small { color: var(--sink2); }
+.drill .slowbtn.on { background: var(--pearl); color: var(--wood); box-shadow: none; }
+@media (max-width: 759px) { .rt-step b { font-size: 20px; } .rt-cues { font-size: 14px; } }
+@media (min-width: 760px) {
+  .kr-stage > .drill { overflow: hidden; align-content: start; gap: 12px; display: flex; flex-direction: column; }
+  .kr-stage > .drill > .rt { flex: 1 1 0; }
+  .kr-stage .rt-board { flex: 1 1 0; display: flex; align-items: center; }
+  .kr-stage .rt-board svg { max-height: 100%; }
+  .kr-stage .beatbox svg { max-height: 40px; }
+}
+/* ================================================================ end KOA-SESSION PORT (round 2: rhythm view) */
 </style>
 
 </head><body><header class="top">
@@ -1705,30 +1772,132 @@ const RHYTHM_SECTIONS = [
 const DRILL_ORDER = RHYTHM_SECTIONS.flatMap(([, ids]) => ids);
 const MIX_PARTS = [['click', 'Click'], ['bass', 'Bass'], ['guitar', 'Guitar'], ['melody', 'Demo']];
 
+/* ================================================================ KOA-SESSION PORT (round 2): the rhythm teaching view (belongs in p_rhythm.js, used by drillCard)
+   What the hands do, drawn and moving: the four courses as you look down at the mandolin in your lap (G nearest you, at
+   the top, so a downstroke moves down the picture), the left hand's shape on the neck, and the pick crossing the courses
+   it strikes, in time with the demonstration. A chop lights the shape, strikes, then the dots fade as the fingers let go
+   (✕). Under it one bar on a count line: ↓ down, ↑ up, ✕ chop, – rest, > the strong strokes. ‹ › step one stroke at a time
+   with its sound. Pitches and shapes are the drill's own (D.drills, D.bandChords). */
+const RT_CUES = {
+  'chop-muted': ['Hold the G chop grip lightly; only the pick sounds it.', 'Strike down on 2 and 4.', 'Let go of the pressure the instant it sounds, so it chokes.'],
+  'chop-g': ['Fret the G chop and press for the stroke only.', 'Down on 2 and 4; let the bass have 1 and 3.', 'Release right after each chop: short and dry.'],
+  'chop-145-g': ['One chord a bar: G, C, D, G.', 'Move the grip during beats 3 and 4.', 'Chop down on 2 and 4 every bar.'],
+  'pick-alt': ['Down on the beat, up on the &, without exception.', 'Keep the motion small, from the wrist.', 'The up-strokes as loud as the downs.'],
+  'pick-ladder': ['The open G course against each higher course in turn.', 'Down, up: the pick crosses one course at a time.', 'Stay strict down-up even when the course changes.'],
+  'jig-dud': ['Six to a bar, felt in two: 1 2 3 4 5 6.', 'Down up down, down up down.', 'Lean on 1 and 4, the two downbeats.'],
+  'trem-ladder': ['One note, the pick going down-up evenly.', 'Change strokes-a-beat with the buttons: 1, 2, 4, 8.', 'Loose wrist; even beats matter more than speed.'],
+  'trem-ds': ['Two courses at once: D at fret 5, A at fret 2.', 'The pick strikes both pairs on every stroke.', 'Even down-up; let the notes blur into one long sound.']};
+const RT_COUNT = (sub, beats, compound) => compound ? [...Array(sub * beats)].map((_, i) => String(i + 1))
+  : [...Array(sub * beats)].map((_, i) => { const b = Math.floor(i / sub) + 1, k = i % sub;
+    return k === 0 ? String(b) : sub === 2 ? '&' : sub === 3 ? ['', 'trip', 'let'][k] : sub === 4 ? ['', 'e', '&', 'a'][k] : '·'; });
+const rtCell = m => { for (let c = 3; c >= 0; c--) if (m - D.openMidi[c] >= 0) return [c, m - D.openMidi[c]]; return [0, 0]; };
+
+function rhythmView(dr, id, patOf, subOf) {
+  const meter = dr.meter || '4/4', compound = meter === '6/8', beats = compound ? 2 : 4;
+  const chords = dr.chords || [dr.chord];
+  // where each stroke of bar 0 lands on the neck: the chop grip, or the drill's note(s) cycling through its notes
+  const strokesOf = (pattern, bar = 0) => { let k = 0; const ch = D.bandChords[chords[bar % chords.length]];
+    return [...pattern].map(c => c === '.' ? null : c === 'X' ? {kind: 'chop', frets: ch.chop} :
+      (nt => ({kind: 'note', cells: (Array.isArray(nt) ? nt : [nt]).map(rtCell), midis: Array.isArray(nt) ? nt : [nt]}))(dr.notes[k++ % dr.notes.length])); };
+  const all = dr.kind === 'chop' ? chords.map(n => D.bandChords[n].chop).flat() : dr.notes.flat().map(m => rtCell(m)[1]);
+  const lo = Math.max(0, Math.min(...all) - 1), FR = Math.max(8, Math.max(...all) - lo + 1), hiF = lo + FR;   // every grip of the drill fits
+  // the drawing: neck x 70–700, the picking area 720–990; courses G D A E top to bottom
+  const W = 1000, H = 300, X0 = 70, X1 = 700, Y = c => 64 + c * 58, fx = f => X0 + (f - lo) * (X1 - X0) / FR, mid = f => f === 0 ? X0 - 26 : (fx(f - 1) + fx(f)) / 2;
+  const svgNS = 'http://www.w3.org/2000/svg';
+  let s = `<rect class="rt-wood" x="${X0}" y="${Y(0) - 26}" width="${X1 - X0}" height="${Y(3) - Y(0) + 52}" rx="6"/>`;
+  s += `<rect class="rt-top" x="${X1 + 14}" y="${Y(0) - 40}" width="${W - X1 - 14}" height="${Y(3) - Y(0) + 80}" rx="18"/><circle class="rt-hole" cx="${W + 30}" cy="${(Y(0) + Y(3)) / 2}" r="118"/>`;
+  for (let f = lo; f <= hiF; f++) s += `<line class="${f === 0 ? 'rt-nut' : 'rt-fret'}" x1="${fx(f)}" y1="${Y(0) - 26}" x2="${fx(f)}" y2="${Y(3) + 26}"/>`;
+  for (let f = lo + 1; f <= hiF; f++) { if ([3, 5, 7, 10, 15].includes(f % 12 || 12) && f % 12) s += `<circle class="rt-inlay" cx="${mid(f)}" cy="${(Y(1) + Y(2)) / 2}" r="7"/>`;
+    if (f % 12 === 0) { s += `<circle class="rt-inlay" cx="${mid(f)}" cy="${Y(1) - 29}" r="6"/><circle class="rt-inlay" cx="${mid(f)}" cy="${Y(2) + 29}" r="6"/>`; }
+    s += `<text class="rt-fnum" x="${mid(f)}" y="${H - 6}" text-anchor="middle">${f}</text>`; }
+  D.courses.forEach((n, c) => { s += `<g class="rt-course" data-c="${c}"><line x1="${X0 - 4}" y1="${Y(c) - 3}" x2="${W}" y2="${Y(c) - 3}"/><line x1="${X0 - 4}" y1="${Y(c) + 3}" x2="${W}" y2="${Y(c) + 3}"/></g>`;
+    s += `<text class="rt-cname" x="22" y="${Y(c) + 7}" text-anchor="middle">${n}</text>`; });
+  s += `<g class="rt-dots"></g>`;
+  s += `<g class="rt-pick" transform="translate(860 ${Y(0) - 50})"><g class="rt-pickbody"><path d="M0 -24 C 20 -24 26 -8 18 8 L 0 34 L -18 8 C -26 -8 -20 -24 0 -24 Z"/></g></g>`;
+  s += `<text class="rt-say" x="${X0}" y="26" text-anchor="start"></text>`;
+  const board = h('div', {class: 'rt-board', html: `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="the courses, the left hand and the pick">${s}</svg>`});
+  const svg = board.firstChild, dots = svg.querySelector('.rt-dots'), pick = svg.querySelector('.rt-pick'), body = svg.querySelector('.rt-pickbody'), say = svg.querySelector('.rt-say');
+  const dotEl = (c, f, cls) => { const g = document.createElementNS(svgNS, 'g'); g.setAttribute('class', 'rt-dot ' + cls);
+    g.innerHTML = f === 0 ? `<circle cx="${X0 - 26}" cy="${Y(c)}" r="13" class="open"/>` : `<circle cx="${mid(f)}" cy="${Y(c)}" r="17"/>`; g.dataset.c = c; g.dataset.f = f; return g; };
+  // the left hand: the chop grip, or the drill's notes faint with the sounding one lit
+  const showHand = (st, bar = 0) => {
+    dots.replaceChildren();
+    if (dr.kind === 'chop') D.bandChords[chords[bar % chords.length]].chop.forEach((f, c) => dots.append(dotEl(c, f, 'grip rel')));
+    else { const seen = new Set(); dr.notes.flat().forEach(m => { const [c, f] = rtCell(m), k = c + ',' + f; if (!seen.has(k)) { seen.add(k); dots.append(dotEl(c, f, 'faint')); } }); }
+    if (st && st.kind === 'note') st.cells.forEach(([c, f]) => { const d = [...dots.children].find(x => +x.dataset.c === c && +x.dataset.f === f); if (d) d.classList.replace('faint', 'lit'); });
+  };
+  let anim = null, relT = null;
+  const strike = (c, st, stepS, bar) => {
+    if (!st) return;
+    showHand(st, bar);
+    const hit = st.kind === 'chop' ? [0, 1, 2, 3] : st.cells.map(x => x[0]), top = Y(Math.min(...hit)) - 34, bot = Y(Math.max(...hit)) + 34;
+    const [a, b] = c === 'U' ? [bot, top] : [top, bot], dur = Math.max(60, Math.min(220, stepS * 1000 * .6));
+    if (anim) anim.cancel();
+    pick.setAttribute('transform', `translate(860 ${b})`);
+    anim = pick.animate ? pick.animate([{transform: `translate(860px, ${a}px)`}, {transform: `translate(860px, ${b}px)`}], {duration: dur, easing: 'cubic-bezier(.3,.7,.4,1)', fill: 'forwards'}) : null;
+    body.setAttribute('transform', c === 'U' ? 'rotate(180)' : '');
+    svg.querySelectorAll('.rt-course').forEach(g => g.classList.toggle('hit', hit.includes(+g.dataset.c)));
+    setTimeout(() => svg.querySelectorAll('.rt-course.hit').forEach(g => g.classList.remove('hit')), Math.max(90, dur));
+    say.textContent = c === 'X' ? '✕ chop · let go' : c === 'U' ? '↑ up' : '↓ down';
+    say.classList.toggle('mute', c === 'X');
+    clearTimeout(relT);
+    if (st.kind === 'chop') { dots.querySelectorAll('.grip').forEach(d => d.classList.remove('rel')); relT = setTimeout(() => dots.querySelectorAll('.grip').forEach(d => d.classList.add('rel')), Math.max(80, dur * .8)); }
+  };
+  // the count line: one bar
+  const line = h('div', {class: 'rt-line'});
+  let cells = [];
+  const drawLine = () => { const p = patOf(), sub = subOf(), cnt = RT_COUNT(sub, beats, compound);
+    line.style.setProperty('--n', p.length);
+    cells = [...p].map((c, i) => { const strong = c === 'X' || (compound && i % 3 === 0) || (!compound && sub > 1 && i % sub === 0 && c === 'D' && dr.kind !== 'tremolo');
+      return h('div', {class: `rt-step${c === '.' ? ' rest' : ''}${c === 'X' ? ' chop' : ''}${i % sub === 0 ? ' beat' : ''}`},
+        h('span', {class: 'acc'}, strong ? '>' : ''), h('b', {}, c === 'D' ? '↓' : c === 'U' ? '↑' : c === 'X' ? '✕' : '–'), h('small', {}, cnt[i] || '')); });
+    line.replaceChildren(...cells); };
+  const now = i => cells.forEach((x, k) => x.classList.toggle('now', k === i));
+  // step mode: one stroke at a time, with its sound
+  let at = -1;
+  const stepS = () => 60 / Math.max(40, store.get('bpm.' + id, dr.bpm[0])) / subOf();
+  const go1 = d => { Seq.stop(); const p = patOf(), st = strokesOf(p); if (!p.replace(/\./g, '')) return;
+    do { at = (at + d + p.length) % p.length; } while (p[at] === '.');
+    now(at); strike(p[at], st[at], .35, 0); audio(); const t = A.ctx.currentTime + .02, x = st[at];
+    if (x.kind === 'chop') mstrum(x.frets, 'X', t); else x.midis.forEach((m, j) => course(m, t + j * .004, {gain: p[at] === 'U' ? .28 : .36, dur: .5})); };
+  const stepper = h('div', {class: 'rt-stepper'}, h('button', {class: 'iconbtn small', type: 'button', 'aria-label': 'previous stroke', on: {click: () => go1(-1)}}, '‹'),
+    h('span', {class: 'small'}, 'Step'), h('button', {class: 'iconbtn small', type: 'button', 'aria-label': 'next stroke', on: {click: () => go1(1)}}, '›'));
+  const cues = h('ul', {class: 'rt-cues'}, ...(RT_CUES[id] || []).map(t => h('li', {}, t)));
+  const el = h('div', {class: 'rt'}, cues, board, line, stepper);
+  const reset = () => { drawLine(); now(-1); at = -1; showHand(null, 0); say.textContent = ''; pick.setAttribute('transform', `translate(860 ${Y(0) - 50})`); if (anim) { anim.cancel(); anim = null; } };
+  reset();
+  return {el, reset,
+    // a stroke of the demonstration is sounding: e is its band event (ui.i: its place in the bar, ui.bar: which bar)
+    lit(pattern, e) { if (!e || !e.ui || e.ui.i == null) return; const i = e.ui.i, bar = e.ui.bar || 0;
+      if (cells.length !== pattern.length) drawLine();
+      now(i); strike(pattern[i], strokesOf(pattern, bar)[i], stepS(), bar); }};
+}
+/* ================================================================ end KOA-SESSION PORT (round 2: rhythm view) */
+
 // one drill; show(id) puts another in its place
 function drillCard(id, show) {
   const dr = D.drills[id], meter = dr.meter || '4/4', beats = {'4/4': 4, '6/8': 2}[meter];
-  let bpm = store.get('bpm.' + id, dr.bpm[0]), sub = dr.kind === 'tremolo' ? store.get('sub.' + id, dr.sub) : dr.sub, playing = false;
+  let bpm = store.get('bpm.' + id, dr.bpm[0]), sub = dr.kind === 'tremolo' ? store.get('sub.' + id, dr.sub) : dr.sub, playing = false, slow = false;
   const passed = () => store.get('passed.drills', []).includes(id);
   const pat = () => drillEvents(dr, {bpm, bars: 1, sub, demo: false}).pattern;
-  const row = h('div', {class: 'pickbox', html: pickRow(pat(), -1)});
+  const tv = rhythmView(dr, id, () => pat(), () => sub), row = tv.el;   // KOA-SESSION PORT (round 2): the teaching view in place of the pick row
   const bar = h('div', {class: 'beatbox', html: beatBar(beats, {strong: meter === '6/8' ? [1] : [2, 4].filter(b => b <= beats)})});
   const result = h('div', {class: 'result'}), nums = h('div', {class: 'nums'});
   const bpmOut = h('span', {class: 'num bpm'}, bpm);
   const setBpm = v => { bpm = Math.max(40, Math.min(220, v)); store.set('bpm.' + id, bpm); bpmOut.textContent = bpm; };
   const play = h('button', {class: 'btn play', on: {click: () => {
     if (playing) { Seq.stop(); return; }
-    const res = drillEvents(dr, {bpm, bars: 2, sub});
+    const res = drillEvents(dr, {bpm: slow ? Math.max(40, Math.round(bpm / 2)) : bpm, bars: dr.chords ? dr.chords.length : 2, sub});   // KOA-SESSION PORT (round 2): Slow, and every chord of a change
     playing = true; play.textContent = 'Stop'; card.classList.add('on');
-    playBand(res, {loop: true, onUi: e => { if (e.part === 'melody' && e.ui) row.innerHTML = pickRow(res.pattern, e.ui.i); },
-      onStop: () => { playing = false; play.textContent = 'Play'; card.classList.remove('on'); row.innerHTML = pickRow(pat(), -1); }});
+    playBand(res, {loop: true, onUi: e => { if (e.part === 'melody' && e.ui) tv.lit(res.pattern, e); },
+      onStop: () => { playing = false; play.textContent = 'Play'; card.classList.remove('on'); tv.reset(); }});
   }}}, 'Play');
   const listen = h('button', {class: 'btn ghost listen', on: {click: async () => {
     Seq.stop(); const hp = await askHeadphones();
     const res = drillEvents(dr, {bpm, bars: 2, sub, thin: !hp, demo: false});
     result.textContent = ''; nums.replaceChildren(); listen.disabled = true;
-    const {stats, verdict: v} = await Listen.take(res, {kind: dr.kind, drill: {...dr, sub}, onUi: e => { if (e.ui && e.ui.i != null) row.innerHTML = pickRow(res.pattern, e.ui.i); }});
-    listen.disabled = false; row.innerHTML = pickRow(pat(), -1);
+    const {stats, verdict: v} = await Listen.take(res, {kind: dr.kind, drill: {...dr, sub}, onUi: e => { if (e.ui && e.ui.i != null) tv.lit(res.pattern, e); }});
+    listen.disabled = false; tv.reset();
     result.textContent = v.line; result.classList.toggle('ok', v.ok);
     if (stats) {
       const bits = [];
@@ -1746,7 +1915,7 @@ function drillCard(id, show) {
   }}}, 'Listen');
   const markPassed = () => { const p = new Set(store.get('passed.drills', [])); p.add(id); store.set('passed.drills', [...p]); card.classList.add('passed'); };
   const subs = dr.kind === 'tremolo' ? h('div', {class: 'seg subs'}, ...[1, 2, 3, 4, 6, 8].map(n => h('button', {class: n === sub ? 'on' : '',
-    on: {click: e => { sub = n; store.set('sub.' + id, n); e.target.parentNode.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === e.target)); row.innerHTML = pickRow(pat(), -1); if (playing) { Seq.stop(); play.click(); } }}}, n))) : null;
+    on: {click: e => { sub = n; store.set('sub.' + id, n); e.target.parentNode.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === e.target)); tv.reset(); if (playing) { Seq.stop(); play.click(); } }}}, n))) : null;
   const step = d => show(DRILL_ORDER[(DRILL_ORDER.indexOf(id) + d + DRILL_ORDER.length) % DRILL_ORDER.length]);
   const picker = dropdown(dr.title, () => RHYTHM_SECTIONS.map(([name, ids]) => h('div', {class: 'ddlist'}, h('div', {class: 'kicker'}, name),
     ...ids.map(d => h('button', {'data-drill': d, class: (d === id ? 'on' : '') + (store.get('passed.drills', []).includes(d) ? ' passed' : ''), on: {click: () => show(d)}}, D.drills[d].title)))), {cls: 'drillpick', btn: 'ddtitle'});
@@ -1762,7 +1931,8 @@ function drillCard(id, show) {
     row, bar,
     h('div', {class: 'dstrip'}, h('div', {class: 'row srow'}, play,
       h('div', {class: 'tempo row'}, h('button', {class: 'iconbtn small', 'aria-label': 'slower', on: {click: () => setBpm(bpm - 4)}}, '−'), bpmOut, h('span', {class: 'small'}, 'bpm'),
-        h('button', {class: 'iconbtn small', 'aria-label': 'faster', on: {click: () => setBpm(bpm + 4)}}, '+')), listen, more)),
+        h('button', {class: 'iconbtn small', 'aria-label': 'faster', on: {click: () => setBpm(bpm + 4)}}, '+')),
+      h('button', {class: 'btn small ghost slowbtn', type: 'button', 'aria-pressed': 'false', on: {click: e => { slow = !slow; e.target.classList.toggle('on', slow); e.target.setAttribute('aria-pressed', String(slow)); if (playing) { Seq.stop(); play.click(); } }}}, 'Slow'), listen, more)),
     h('div', {class: 'row verdict'}, result, cleanButton(markPassed)), nums);
   return card;
 }
@@ -1787,6 +1957,94 @@ page('rhythm', {title: 'Rhythm', nav: true, render(root) {
    scale's one line, the neck, the tab, the strip. Settings are stored under neck.* (the page was the Neck once). */
 const SCALE_STEPS = [['first', 'First position'], ['pattern', 'One pattern'], ['position', 'Full position'], ['shift', 'Shift']];
 const SCALE_LABEL = {major: 'Major', minor: 'Minor', majpent: 'Major pent.', minpent: 'Minor pent.', blues: 'Blues', mixo: 'Mixolydian', dorian: 'Dorian'};
+/* ================================================================ KOA-SESSION PORT (round 2): more scales and the modes (belongs in the book data, build_book.py, beside the seven scales)
+   Each new scale's first-position run, two-course patterns, positions and shifts are worked out here by the rules the book's
+   own data follows (checked against it: every first-position run and pattern of the seven scales comes out the same; the
+   positions start where a scale note lies under finger 1 on the G course, two frets or more apart). */
+{
+  const OM = D.openMidi, KEYS = Object.keys(D.openRuns.major);
+  const kpc = k => { const r = D.openRuns.major[k].root; return (OM[r[0]] + r[1]) % 12; };
+  const MORE = [
+    {id: 'phrygian', name: 'Phrygian', degrees: ['1', '♭2', '♭3', '4', '5', '♭6', '♭7'], steps: [0, 1, 3, 5, 7, 8, 10], feel: 'minor with a flat 2nd — dark, Spanish, the half step right above home', where: 'Spanish and flamenco colour · heavy riffs'},
+    {id: 'lydian', name: 'Lydian', degrees: ['1', '2', '3', '♯4', '5', '6', '7'], steps: [0, 2, 4, 6, 7, 9, 11], feel: 'major with a raised 4th — bright, floating, a little dreamy', where: 'film music · dreamy pop'},
+    {id: 'locrian', name: 'Locrian', degrees: ['1', '♭2', '♭3', '4', '♭5', '♭6', '♭7'], steps: [0, 1, 3, 5, 6, 8, 10], feel: 'the seventh mode: flat 2nd and flat 5th — unstable, it never feels at home', where: 'over a m7♭5 chord'},
+    {id: 'harmminor', name: 'Harmonic Minor', degrees: ['1', '2', '♭3', '4', '5', '♭6', '7'], steps: [0, 2, 3, 5, 7, 8, 11], feel: 'minor with a raised 7th — the leading tone back, and a wide step from ♭6 to 7', where: 'minor tunes whose V is a major chord'},
+    {id: 'melminor', name: 'Melodic Minor', degrees: ['1', '2', '♭3', '4', '5', '6', '7'], steps: [0, 2, 3, 5, 7, 9, 11], feel: 'minor with a major 6th and 7th — smooth going up, the jazz minor', where: 'jazz · minor lines that rise'},
+    {id: 'phrygdom', name: 'Phrygian Dominant', degrees: ['1', '♭2', '3', '4', '5', '♭6', '♭7'], steps: [0, 1, 4, 5, 7, 8, 10], feel: 'Phrygian with a major 3rd — the harmonic minor from its 5th', where: 'flamenco · klezmer · Middle Eastern'},
+    {id: 'majblues', name: 'Major Blues', degrees: ['1', '2', '♭3', '3', '5', '6'], steps: [0, 2, 3, 4, 7, 9], feel: 'major pentatonic with the ♭3 slid into the 3rd — the bluegrass blue note', where: 'bluegrass and country breaks'},
+    {id: 'hungminor', name: 'Hungarian Minor', degrees: ['1', '2', '♭3', '♯4', '5', '♭6', '7'], steps: [0, 2, 3, 6, 7, 8, 11], feel: 'harmonic minor with a raised 4th — two wide steps, exotic and dramatic', where: 'Gypsy and Eastern European tunes'},
+    {id: 'wholetone', name: 'Whole Tone', degrees: ['1', '2', '3', '♯4', '♯5', '♭7'], steps: [0, 2, 4, 6, 8, 10], feel: 'six notes a whole step apart — no pull anywhere, a dream sequence', where: 'over augmented chords'},
+    {id: 'dim', name: 'Diminished (whole–half)', degrees: ['1', '2', '♭3', '4', '♭5', '♭6', '6', '7'], steps: [0, 2, 3, 5, 6, 8, 9, 11], feel: 'eight notes, whole step then half step — symmetrical; fits a dim7 chord', where: 'over diminished chords'},
+  ];
+  const inS = (S, kp, m) => S.steps.includes(((m - kp) % 12 + 12) % 12);
+  const degOf = (S, kp, m) => S.degrees[S.steps.indexOf(((m - kp) % 12 + 12) % 12)];
+  const cellFor = m => { for (let c = 3; c >= 0; c--) if (m - OM[c] >= 0) return [c, m - OM[c]]; return null; };
+  // the octave mandolin's hand: a finger a fret from where finger 1 sits; a note past the 4th finger (or under the 1st) moves it
+  const octFing = (cells, open = true) => { let a = null; const f = [], sh = [];
+    cells.forEach(([, fr], i) => { if (open && fr === 0) { f.push(0); return; } if (a === null) a = fr;
+      let k = fr - a + 1; if (k < 1 || k > 4) { a = fr; k = 1; if (i) sh.push(i); } f.push(k); }); return {f, sh}; };
+  const openRun = (S, key) => {
+    const kp = kpc(key); let root = OM[0]; while (root % 12 !== kp) root++;
+    const oct = Math.max(1, Math.floor((OM[3] + 7 - root) / 12)), run = [];
+    for (let m = root; m <= root + 12 * oct; m++) if (inS(S, kp, m)) run.push([...cellFor(m), m]);
+    const have = new Set(run.map(([c, f]) => c + ',' + f)), pale = [];
+    for (let c = 0; c < 4; c++) for (let f = 0; f <= 7; f++) if (inS(S, kp, OM[c] + f) && !have.has(c + ',' + f)) pale.push([c, f]);
+    const o = octFing(run);
+    return {key, scale: S.id, run, pale, octaves: oct, root: run[0].slice(0, 2), fingers: {mandolin: run.map(([, f]) => f ? Math.ceil(f / 2) : 0), octave: o.f}, shifts: {mandolin: [], octave: o.sh}};
+  };
+  const patterns = S => {
+    const N = S.steps.length, T = Math.min(N + 1, 8), n = Math.ceil(T / 2), seen = new Set(), out = [];   // at most four notes a course
+    for (let s = 0; s < N; s++) {
+      const raw = [...Array(T)].map((_, i) => [i < n ? 0 : 1, S.steps[(s + i) % N] + 12 * Math.floor((s + i) / N) - (i < n ? 0 : 7), (s + i) % N]);
+      const lo = Math.min(...raw.map(r => r[1])), cells = raw.map(([c, f, d]) => [c, f - lo, d]), span = Math.max(...cells.map(r => r[1]));
+      if (span > 7) continue;
+      const ri = cells.findIndex(r => r[2] === 0), rf = (ri % n) + 1, low = ri < n, id = rf + ',' + low;
+      if (seen.has(id)) continue; seen.add(id);
+      const o = octFing(cells, false);
+      out.push({scale: S.id, start: s, rootFinger: rf, rootOnLower: low, cells: cells.map(([c, f], i) => [c, f, s + i]), fingers: cells.map((_, i) => i < n ? i + 1 : i - n + 1),
+        fingersOct: o.f, shiftsOct: o.sh, span, degrees: cells.map(r => S.degrees[r[2]]), name: `${S.name} · root under finger ${rf}`});
+    }
+    return out.sort((a, b) => (b.rootOnLower - a.rootOnLower) || a.rootFinger - b.rootFinger);
+  };
+  const mandFing = run => { const f = [], sh = []; let k = 0, pc = -1, moved = false;
+    run.forEach(([c], i) => { if (c !== pc) { if (moved && i) sh.push(i); k = 0; moved = false; pc = c; } k++; if (k > 4) { k = 1; moved = true; sh.push(i); } f.push(k); }); return {f, sh}; };
+  const positions = (S, key) => {
+    const kp = kpc(key), out = []; let last = -9;
+    for (let lo = 1; lo <= 10; lo++) {
+      if (!inS(S, kp, OM[0] + lo) || lo - last < 2) continue;
+      const hi = Math.min(15, lo + 6), run = []; let top = -1;
+      for (let c = 0; c < 4; c++) for (let f = lo; f <= hi; f++) { const m = OM[c] + f; if (m > top && inS(S, kp, m)) { run.push([c, f, m]); top = m; } }
+      if (Math.min(...[0, 1, 2, 3].map(c => run.filter(r => r[0] === c).length)) < 2) continue;
+      last = lo; const mf = mandFing(run), o = octFing(run, false);
+      out.push({n: out.length + 1, lo, hi: Math.max(...run.map(r => r[1])), run, degrees: run.map(([, , m]) => degOf(S, kp, m)), fingers: {mandolin: mf.f, octave: o.f}, shifts: {mandolin: mf.sh, octave: o.sh}});
+    }
+    return out;
+  };
+  const shifts = (S, key, pos) => { const kp = kpc(key), out = [];
+    for (let i = 0; i + 1 < pos.length; i++) {
+      const A = pos[i], B = pos[i + 1], cut = A.run.filter(r => r[0] <= 1).length, lastM = A.run[cut - 1][2];
+      const js = B.run.map((_, j) => j).filter(j => B.run[j][2] > lastM), run = A.run.slice(0, cut).concat(js.map(j => B.run[j]));
+      const sh = A.shifts.mandolin.filter(x => x < cut).concat([cut], js.map((j, k) => k && B.shifts.mandolin.includes(j) ? cut + k : -1).filter(x => x > cut));
+      const o = octFing(run, false);
+      out.push({from: A.n, to: B.n, at: cut, run, degrees: run.map(([, , m]) => degOf(S, kp, m)),
+        fingers: {mandolin: A.fingers.mandolin.slice(0, cut).concat(js.map(j => B.fingers.mandolin[j])), octave: o.f}, shifts: {mandolin: [...new Set(sh)].sort((a, b) => a - b), octave: o.sh}});
+    }
+    return out; };
+  for (const S of MORE) {
+    if (D.scales.some(x => x.id === S.id)) continue;
+    D.scales.push(S); D.openRuns[S.id] = {}; D.positions[S.id] = {}; D.shifts[S.id] = {};
+    for (const k of KEYS) { D.openRuns[S.id][k] = openRun(S, k); const P = positions(S, k); D.positions[S.id][k] = P; D.shifts[S.id][k] = shifts(S, k, P); }
+    D.patterns.push(...patterns(S));
+  }
+  Object.assign(SCALE_LABEL, {phrygian: 'Phrygian', lydian: 'Lydian', locrian: 'Locrian', harmminor: 'Harmonic minor', melminor: 'Melodic minor',
+    phrygdom: 'Phrygian dom.', majblues: 'Major blues', hungminor: 'Hungarian minor', wholetone: 'Whole tone', dim: 'Diminished'});
+}
+// the scales as the iPad's Scale panel groups them; Ionian and Aeolian are the Major and Minor the book already has
+const K_SCALE_GROUPS = [
+  ['Basics', [['major', 'Major'], ['minor', 'Minor'], ['majpent', 'Major pent.'], ['minpent', 'Minor pent.'], ['blues', 'Blues'], ['majblues', 'Major blues']]],
+  ['Modes', [['major', 'Ionian'], ['dorian', 'Dorian'], ['phrygian', 'Phrygian'], ['lydian', 'Lydian'], ['mixo', 'Mixolydian'], ['minor', 'Aeolian'], ['locrian', 'Locrian']]],
+  ['Colours', [['harmminor', 'Harm. minor'], ['melminor', 'Mel. minor'], ['phrygdom', 'Phryg. dom.'], ['hungminor', 'Hung. minor'], ['wholetone', 'Whole tone'], ['dim', 'Diminished']]]];
+/* ================================================================ end KOA-SESSION PORT (round 2: scales) */
 const noteAt = (c, f) => D.board[c][f].name.replace(/-?\d+$/, '');
 const OPEN_PC = D.openMidi.map(m => m % 12);
 const NECK_KEYS = Object.keys(D.openRuns.major);
@@ -1918,9 +2176,10 @@ const kRO = new ResizeObserver(es => es.forEach(e => { const b = e.target, w = b
 const kFitGrid = (cls, cards, aspect) => { const g = h('div', {class: 'kfit ' + cls, 'data-aspect': aspect || null}, ...cards); kRO.observe(g); return g; };
 
 // a card: the mandolin's chord box, filling the card, with one line under it
-function kCard(c, {sub = '', name = c.name, cls = '', box = null} = {}) {
-  const b = h('button', {class: 'kcard ' + cls, 'data-name': name, type: 'button'},
-    h('div', {class: 'kd', html: box || chordBox(c.frets, {fingers: c.fingers, roots: rootsOf(c.frets, c.root), name})}), h('div', {class: 'ksub'}, sub));
+function kCard(c, {sub = '', name = c.name, cls = '', box = null, head = false} = {}) {
+  // head (round 2): the name as large type over the box, so the panels' cards read at a glance
+  const b = h('button', {class: 'kcard ' + cls + (head ? ' khead-card' : ''), 'data-name': name, type: 'button'}, head ? h('b', {class: 'kname'}, name) : null,
+    h('div', {class: 'kd', html: box || chordBox(c.frets, {fingers: c.fingers, roots: rootsOf(c.frets, c.root), name: head ? '' : name})}), h('div', {class: 'ksub'}, sub));
   return b;
 }
 // the chord's notes, by interval from its root, spelled as the book spells them (c.notes, course by course)
@@ -1993,6 +2252,10 @@ function kOpen(tools, redraw) {
   const f = FAMS.find(x => x.id === famId) || FAMS[0];
   let sel = Math.min(store.get('chords.sel.' + f.id, 0), f.chords.length - 1);
   const sounds = c => capo ? `sounds ${PC_NAMES[(c.root + capo) % 12]}${kQ(c.name)}` : '';
+  // KOA-SESSION PORT (round 2): the families live in a drop-down in the tools row, so Same root and the key get the room
+  tools.append(dropdown(h('span', {class: 'kfam-lab'}, h('small', {}, 'Families'), h('b', {}, f.name)), close => h('div', {class: 'kfamlist'},
+    ...FAMS.map(x => h('button', {type: 'button', class: x.id === f.id ? 'on' : '', 'data-v': x.id, on: {click: () => { close(); store.set('chords.fam', x.id); redraw(); }}},
+      h('b', {}, x.name), h('small', {}, x.mood)))), {cls: 'kfamdd'}));
   tools.append(h('div', {class: 'kcapo'}, h('span', {class: 'kpad-label'}, 'Capo'),
     kSeg('capo', [0, 1, 2, 3, 4, 5].map(n => [n, n ? String(n) : 'none']), capo, v => { store.set('chords.capo', +v); redraw(); })));
   const big = h('div', {class: 'kbigbox'}), sameLab = h('div', {class: 'kpad-label'}), keyLab = h('div', {class: 'kpad-label'});
@@ -2004,14 +2267,14 @@ function kOpen(tools, redraw) {
     cur = c; Seq.stop();
     if (from !== 'key') { const K = kKey(c.root, kMinor(c.name));
       keyLab.innerHTML = `In the key of <b>${K.name}</b>`;
-      keyBox.replaceChildren(kFitGrid('kkey', K.chords.map(k => { const b = kCard(k.c, {name: k.name, sub: k.num, cls: 'panel'}); b.addEventListener('click', () => { hearChord(k.c.frets); pick({...k.c, name: k.name}, 'key'); }); return b; })));
+      keyBox.replaceChildren(kFitGrid('kkey', K.chords.map(k => { const b = kCard(k.c, {name: k.name, sub: k.num, cls: 'panel', head: true}); b.addEventListener('click', () => { hearChord(k.c.frets); pick({...k.c, name: k.name}, 'key'); }); return b; })));
       keyPlay.onclick = () => { if (Seq.playing) return Seq.stop();
         const order = K.chords.slice(0, 7), cards = $$('.kkey .kcard');
         playShapes(order.map(k => k.c.frets), {onBar: i => { cards.forEach((b, j) => b.classList.toggle('lit', j === i)); if (i >= 0) stage({...order[i].c, name: order[i].name}); },
           onStop: () => stage(cur)}); }; }
     if (from !== 'same') { const all = kSameRoot(c.root);
       sameLab.innerHTML = `Same root <b>${kRootName(c)}</b>`;
-      sameBox.replaceChildren(kFitGrid('ksame', all.map(({c: k, fam}) => { const b = kCard(k, {sub: fam, cls: 'panel'}); b.addEventListener('click', () => { hearChord(k.frets); pick(k, 'same'); }); return b; }))); }
+      sameBox.replaceChildren(kFitGrid('ksame', all.map(({c: k, fam}) => { const b = kCard(k, {sub: fam, cls: 'panel', head: true}); b.addEventListener('click', () => { hearChord(k.frets); pick(k, 'same'); }); return b; }))); }
     stage(c);
   };
   const keyPlay = h('button', {class: 'btn small', type: 'button'}, 'Play the key');
@@ -2023,7 +2286,6 @@ function kOpen(tools, redraw) {
   const pad = h('div', {class: 'kpad kpad-open'},
     h('div', {class: 'kpad-stage panel'}, big,
       h('div', {class: 'kfam'}, h('div', {class: 'khead'}, h('h2', {}, f.name), h('p', {class: 'kmood'}, f.mood), famPlay), kFitGrid('kfamgrid', cards))),
-    kPanel('kp-fams', 'Families', kList(FAMS.map(x => [x.id, x.name, x.mood]), f.id, v => { store.set('chords.fam', v); redraw(); })),
     h('div', {class: 'kpad-panel glass kp-same'}, sameLab, sameBox),
     h('div', {class: 'kpad-panel glass kp-key'}, h('div', {class: 'kpad-head'}, keyLab, keyPlay), keyBox));
   pick(f.chords[Math.max(0, sel)], 'fam');
@@ -2099,7 +2361,9 @@ function kScalesPad() {
       const kp = keyPc(key);
       inside.replaceChildren(...S.steps.map((t, i) => h('span', {class: S.degrees[i] === '1' ? 'root' : ''}, h('small', {}, S.degrees[i]), h('b', {}, kSpell(key, S.degrees[i], (kp + t) % 12)))));
       pKey.replaceChildren(h('div', {class: 'kkeys'}, ...NECK_KEYS.map(k => h('button', {class: k === key ? 'on' : '', 'data-v': k, type: 'button', on: {click: () => set('key', k)}}, h('b', {}, k)))));
-      pScale.replaceChildren(kList(D.scales.map(s => [s.id, SCALE_LABEL[s.id], s.degrees.join(' ')]), scale, v => set('scale', v)));
+      // KOA-SESSION PORT (round 2): the scales in three groups, two to a row, so all of them stay open without scrolling
+      pScale.replaceChildren(...K_SCALE_GROUPS.map(([g, list]) => h('div', {class: 'ksgroup'}, h('div', {class: 'ksg-lab'}, g),
+        h('div', {class: 'ksg-grid'}, ...list.map(([id, l]) => h('button', {type: 'button', 'data-v': id, class: id === scale ? 'on' : '', title: D.scales.find(x => x.id === id).degrees.join(' '), on: {click: () => set('scale', id)}}, l))))));
       pStep.replaceChildren(kList(SCALE_STEPS, step, v => set('step', v)), ...extra);
       pLab.replaceChildren(kSeg('labelseg', [['deg', 'Degrees'], ['note', 'Notes'], ['finger', 'Fingers']], label, v => set('label', v)));
     }};
