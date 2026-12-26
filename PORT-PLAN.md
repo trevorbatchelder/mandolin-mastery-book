@@ -4,7 +4,7 @@ Decided 2026-12-26:
 - The base is a fork of Fretloom 1.0 (guitar-mastery-book, tag v1.0).
 - The Quest gets a new mandolin curriculum.
 - The new app is built as a preview in `/v2/`. The current Sunburst stays live at the root until the user says to switch.
-- From now on `v2/index.html` is the master copy. The PC `pwa/src` build of Sunburst is no longer the master.
+- The master copy is `index.html` at the root of this repo (it was `v2/index.html` during the preview). The PC `pwa/src` build of Sunburst is no longer the master.
 
 ## Sunburst character to keep
 - The name **Sunburst**, set in Fraunces italic, with the rosette emblem.
@@ -40,3 +40,10 @@ Decided 2026-12-26:
    Question generators get rewritten for four courses.
 5. **Learn and Create.** Learn's nine subjects reworded for mandolin. Create checked against the four courses.
 6. **Home polish, phone pass, then switch** `/v2/` to the root when the user says so.
+
+## Status (2026-12-26)
+All six phases are done. Sunburst 2 replaced the old app at the root on 2026-12-26.
+- The old Sunburst is kept at `/classic/`, with its own offline cache (`sunburst-classic-*`). Its saved progress stays there; the new app keeps its own under `sb2.` keys.
+- `/v2/` now redirects to the root and clears the preview's worker and caches.
+- Every app on this site must clear only its own caches (`sunburst-root-*` here). The old worker cleared every cache on the origin, Fretloom's included.
+- Build scripts used for the port (scales, right hand, staff, Learn, glossary) were one-off conversions of the data line; the result lives in `index.html`.

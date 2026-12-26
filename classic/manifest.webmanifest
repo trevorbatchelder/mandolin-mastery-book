@@ -1,0 +1,46 @@
+{
+ "name": "Sunburst Classic",
+ "short_name": "Sunburst Classic",
+ "id": ".",
+ "start_url": ".",
+ "lang": "en",
+ "description": "Sunburst \u2014 a mandolin practice book: an eight-string tuner, chords, rhythm drills and scales, scored as you play, and memos read for their key and chords.",
+ "display": "standalone",
+ "orientation": "any",
+ "categories": [
+  "education",
+  "music"
+ ],
+ "background_color": "#1c0d04",
+ "theme_color": "#1c0d04",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Chords",
+   "url": "./#chords"
+  },
+  {
+   "name": "Rhythm",
+   "url": "./#rhythm"
+  },
+  {
+   "name": "Scales",
+   "url": "./#scales"
+  },
+  {
+   "name": "Memos",
+   "url": "./#memos"
+  }
+ ]
+}
